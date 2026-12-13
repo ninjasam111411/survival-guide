@@ -152,7 +152,7 @@ footer a{color:var(--mut)}
 <main id="app"></main>
 <footer>Press <b>/</b> to search from anywhere &nbsp;·&nbsp; <a href="#/credits">Photo credits</a> &nbsp;·&nbsp; Version <span id="ver"></span> <span id="upd"></span></footer>
 <script>
-const APP_VERSION='2026.12.13.1656';
+const APP_VERSION='2026.12.13.1858';
 const IMG=/*IMGSTART*/{}/*IMGEND*/;
 const ORIG_SCRIPT=document.currentScript.textContent;
 /* ============ HOW-TO TOPICS ============ */
@@ -531,6 +531,622 @@ const SHOP=[
 ['Everything else','',['Cash in small bills','Battery-powered carbon monoxide alarm','Duct tape and zip-top bags','Fire extinguisher']]
 ];
 
+/* ============ MORE HOW-TO TOPICS ============ */
+TOPICS.push(
+/* ---------- FIRST AID ---------- */
+{id:'choking',t:'Choking',al:'choking heimlich abdominal thrusts cant breathe food stuck airway infant baby',ph:['choking'],dg:null,body:`
+<p>If someone can cough hard or talk, let them keep coughing. Step in when they <b>can't cough, speak, or breathe</b>, or are clutching their throat.</p>
+<h3>Adult or child over 1 year</h3><ol>
+<li>Stand behind them and lean them forward. Give <b>5 firm back blows</b> between the shoulder blades with the heel of your hand.</li>
+<li>Then give <b>5 abdominal thrusts</b>: make a fist just above the belly button, grab it with your other hand, and pull sharply <b>in and up</b>.</li>
+<li>Keep alternating 5 and 5 until the object comes out or they pass out.</li>
+<li>Pregnant or very large person: put your hands on the center of the chest instead and push straight back.</li></ol>
+<h3>Baby under 1 year</h3><ol>
+<li>Lay the baby face-down along your forearm, head lower than the body, supporting the jaw.</li>
+<li>Give <b>5 back blows</b> between the shoulder blades.</li>
+<li>Turn the baby face-up and give <b>5 chest pushes</b> with two fingers in the center of the chest.</li>
+<li>Repeat. <b>Never</b> do abdominal thrusts on a baby.</li></ol>
+<h3>If they pass out</h3><p>Lower them to the ground and start <a href="#/t/cpr">CPR</a>. Each time you open the airway, look in the mouth and remove anything you can <b>see</b>. Don't sweep blindly with your finger.</p>
+<div class="danger">Anyone who needed abdominal thrusts should be checked by a medical professional when possible. The thrusts can injure organs.</div>
+<h3>On your own?</h3><p>Do abdominal thrusts on yourself with your fist, or thrust your upper belly hard against the back of a chair or a counter edge.</p>`,
+quiz:[{q:'What do you NEVER do on a baby under 1?',a:['Back blows','Abdominal thrusts','Chest pushes'],c:1},{q:'The person is coughing hard and can talk. You should…',a:['Start abdominal thrusts','Let them keep coughing and stay close'],c:1}]},
+
+{id:'allergy',t:'Allergic reactions & anaphylaxis',al:'allergy allergic reaction anaphylaxis epipen epinephrine bee sting peanut swelling hives',ph:[],dg:null,body:`
+<p><b>Anaphylaxis</b> is a severe allergic reaction that can kill within minutes. Common triggers: insect stings, peanuts and tree nuts, shellfish, some medicines.</p>
+<h3>Warning signs</h3><ul>
+<li>Swelling of the lips, tongue, face, or throat</li><li>Trouble breathing, wheezing, a tight or hoarse throat</li>
+<li>Hives spreading over the body</li><li>Dizziness, fainting, a weak fast pulse</li><li>Vomiting or stomach cramps after eating a trigger</li></ul>
+<h3>What to do</h3><ol>
+<li>Use an <b>epinephrine auto-injector</b> (EpiPen or similar) right away if they have one. Press it firmly into the <b>outer thigh</b>, through clothing if needed, and hold it there for the time printed on the label.</li>
+<li>Get emergency help. Even if they feel better, the reaction can come back hours later.</li>
+<li>Have them lie down with legs raised. If they're struggling to breathe, let them sit up instead.</li>
+<li>If they're not improving after <b>5–15 minutes</b> and a second injector is available, give the second dose.</li>
+<li>If they stop breathing normally, start <a href="#/t/cpr">CPR</a>.</li></ol>
+<div class="danger">Allergy pills (antihistamines) help itching and hives but <b>do not</b> stop anaphylaxis. Don't wait for them to work; epinephrine is the treatment.</div>
+<div class="key">If anyone in your home has a severe allergy, keep <b>at least two</b> unexpired auto-injectors in your emergency supplies and know where they are.</div>`,
+quiz:[{q:'Where does an epinephrine auto-injector go?',a:['Outer thigh','Arm','Stomach'],c:0},{q:'Do allergy pills stop anaphylaxis?',a:['Yes','No, epinephrine is the treatment'],c:1}]},
+
+{id:'seizure',t:'Seizures',al:'seizure convulsion epilepsy fit shaking',ph:[],dg:null,body:`
+<h3>During the seizure</h3><ol>
+<li><b>Time it.</b> Note when it started.</li>
+<li>Move hard or sharp things away. Put something soft under their head.</li>
+<li>Loosen anything tight around the neck. Remove glasses.</li>
+<li><b>Do not hold them down</b> and <b>never put anything in their mouth</b>. People can't swallow their tongue.</li></ol>
+<h3>After the shaking stops</h3><ul>
+<li>Roll them onto their <b>side</b> so saliva or vomit drains out.</li>
+<li>Stay with them. Confusion and sleepiness afterward are normal. Talk calmly.</li></ul>
+<div class="danger"><b>Get emergency help if:</b> the seizure lasts longer than <b>5 minutes</b>, a second one starts soon after, they don't wake up, they're injured, pregnant, or diabetic, it happened in water, or it's their first seizure.</div>`,
+quiz:[{q:'Should you put something in their mouth?',a:['Yes, so they don\'t bite their tongue','Never'],c:1},{q:'A seizure becomes an emergency after about…',a:['30 seconds','5 minutes'],c:1}]},
+
+{id:'stroke',t:'Stroke',al:'stroke be fast face drooping arm weakness speech slurred brain',ph:[],dg:null,body:`
+<p>A stroke is a blocked or burst blood vessel in the brain. Every minute counts: treatment works best in the first few hours.</p>
+<h3>Spot it with BE FAST</h3><ul>
+<li><b>B</b>alance: sudden dizziness or trouble walking</li>
+<li><b>E</b>yes: sudden blurred, double, or lost vision</li>
+<li><b>F</b>ace: one side droops. Ask them to smile.</li>
+<li><b>A</b>rms: one arm drifts down when both are raised</li>
+<li><b>S</b>peech: slurred, strange, or can't find words</li>
+<li><b>T</b>ime: get help now, and <b>write down the time symptoms started</b></li></ul>
+<h3>While you wait</h3><ul>
+<li>Keep them lying down with the head and shoulders slightly raised. If they vomit or become drowsy, roll them onto their side.</li>
+<li>Give nothing to eat or drink; swallowing may not work properly.</li>
+<li><b>Don't give aspirin</b>. Some strokes are caused by bleeding, and aspirin makes those worse.</li></ul>`,
+quiz:[{q:'What should you write down for a possible stroke?',a:['The time symptoms started','What they ate'],c:0}]},
+
+{id:'heartattack',t:'Heart attack',al:'heart attack chest pain cardiac aspirin',ph:[],dg:null,body:`
+<h3>Warning signs</h3><ul>
+<li>Pressure, squeezing, or pain in the center of the chest lasting more than a few minutes, or that goes away and comes back</li>
+<li>Pain spreading to the arm, back, neck, jaw, or stomach</li>
+<li>Shortness of breath, cold sweat, nausea, lightheadedness</li>
+<li>Women, older adults, and people with diabetes often have milder or unusual signs: tiredness, nausea, back or jaw pain</li></ul>
+<h3>What to do</h3><ol>
+<li>Get emergency help.</li>
+<li>Have them stop all activity and sit in a comfortable position, often half-sitting with knees bent.</li>
+<li>If they're <b>not allergic to aspirin</b>, don't have a bleeding problem, and haven't been told by a doctor to avoid it, have them <b>chew</b> one regular 325 mg aspirin (or four 81 mg low-dose tablets).</li>
+<li>If they take nitroglycerin for heart problems, help them take it as prescribed.</li>
+<li>If they become unresponsive and aren't breathing normally, start <a href="#/t/cpr">CPR</a>.</li></ol>`,
+quiz:[{q:'For a likely heart attack, aspirin should be…',a:['Chewed','Swallowed whole with a big meal'],c:0}]},
+
+{id:'headinjury',t:'Head injuries & concussion',al:'head injury concussion hit head skull knocked out',ph:[],dg:null,body:`
+<ul><li>Keep the person still. If they were in a fall or crash and complain of neck pain, numbness, or tingling, <b>don't move their neck</b> unless they're in danger.</li>
+<li>Control bleeding from the scalp with firm pressure. Scalp cuts bleed a lot but are often less serious than they look.</li>
+<li>Cold pack (wrapped in cloth) on bumps, 20 minutes at a time.</li>
+<li>Someone should stay with them for the first 24 hours and wake them every few hours to check they make sense.</li>
+<li>Rest the brain: little screen time, no heavy work, no alcohol.</li></ul>
+<div class="danger"><b>Danger signs (get help urgently):</b> passed out even briefly, headache getting worse, repeated vomiting, confusion or strange behavior, very sleepy or hard to wake, one pupil bigger than the other, slurred speech, weakness on one side, seizure, or clear fluid from the nose or ears.</div>`,
+quiz:[{q:'One pupil is bigger than the other after a head hit. This is…',a:['Normal','A danger sign'],c:1}]},
+
+{id:'eyes',t:'Eye injuries',al:'eye injury chemical in eye something in eye scratch',ph:[],dg:null,body:`
+<ul><li><b>Chemical in the eye</b>: flush right away with clean, lukewarm running water for at least <b>15 minutes</b>, holding the eyelids open. Tilt the head so water runs away from the other eye. Remove contact lenses.</li>
+<li><b>Dust or grit</b>: blink, flush with clean water. Don't rub.</li>
+<li><b>Something stuck in the eye</b>: don't pull it out. Cover the eye loosely with a paper cup taped in place, and cover the other eye too (the eyes move together). Get help.</li>
+<li><b>Hit in the eye</b>: cold compress without pressing on the eye.</li></ul>
+<div class="danger">Sudden vision loss, a cut eyeball, or anything stuck in the eye needs medical care as soon as possible.</div>`,quiz:[]},
+
+{id:'frostbite',t:'Frostbite',al:'frostbite frozen fingers toes cold injury numb white skin',ph:['frostbite'],dg:null,body:`
+<p>Frostbite usually hits fingers, toes, nose, ears, and cheeks. Early on, skin turns red then <b>white or grayish-yellow</b>, feels numb, and may look waxy or firm.</p>
+<h3>What to do</h3><ol>
+<li>Get out of the cold. Treat <a href="#/t/warm">hypothermia</a> first if present; it's more dangerous.</li>
+<li>Remove wet clothing and rings.</li>
+<li>Rewarm in <b>warm (not hot) water</b>, about 99–104°F (37–40°C): comfortable to a normal hand. Usually 20–30 minutes. It will hurt as feeling returns.</li>
+<li>Or tuck fingers in armpits; warm toes against someone's belly.</li>
+<li>Cover with loose, dry, clean bandages. Put gauze between fingers and toes. Don't pop blisters.</li></ol>
+<div class="danger"><b>Do not</b> rub it, rub snow on it, or use a fire, heater, or heating pad (numb skin burns easily). <b>Do not thaw it if it might freeze again</b> before you reach shelter: thawing and refreezing causes far worse damage.</div>`,
+quiz:[{q:'Should you rub frostbitten skin to warm it?',a:['Yes','No'],c:1}]},
+
+{id:'drowning',t:'Drowning & water rescue',al:'drowning water rescue swimming flood river reach throw',ph:[],dg:null,body:`
+<p>Drowning is quick and quiet: a drowning person usually <b>can't</b> wave or shout. Many rescuers drown too. Rescue from land if at all possible.</p>
+<h3>Reach, Throw, Don't Go</h3><ol>
+<li><b>Reach</b> with a pole, branch, rope, or clothing while you lie down on solid ground.</li>
+<li><b>Throw</b> anything that floats: a cooler, life jacket, empty jug, ball.</li>
+<li><b>Don't go</b> into the water unless you're trained, and never into floodwater or fast currents.</li></ol>
+<h3>Once they're out</h3><ul>
+<li>If they aren't breathing normally, start <a href="#/t/cpr">CPR</a> right away.</li>
+<li>Get them warm and dry. Watch for trouble breathing or coughing over the next day, and get them checked if they swallowed or breathed in water.</li></ul>
+<div class="key">Caught in a current or rip yourself? Don't fight it head-on. Float, and swim <b>sideways</b> (parallel to shore) until you're out of the pull.</div>`,
+quiz:[{q:'Best first way to rescue someone in water?',a:['Jump in and swim to them','Reach or throw them something from land'],c:1}]},
+
+{id:'ticks',t:'Tick bites & tick diseases',al:'tick bite lyme disease rocky mountain spotted fever alpha gal remove tick',ph:['decktick'],dg:null,body:`
+<h3>Prevent bites</h3><ul>
+<li>Wear long pants tucked into socks in tall grass and woods. Light colors make ticks easier to spot.</li>
+<li>Use repellent with DEET or picaridin on skin; permethrin on clothing only.</li>
+<li><b>Check every day</b>: behind the knees, waistband, armpits, groin, scalp, behind the ears.</li></ul>
+<h3>Removing a tick</h3><ol>
+<li>Use fine-tipped tweezers. Grab the tick as <b>close to the skin</b> as possible.</li>
+<li>Pull straight up with steady, even pressure. Don't twist or jerk.</li>
+<li>Clean the bite and your hands with soap and water or alcohol.</li>
+<li>Don't use matches, petroleum jelly, or nail polish to make it "back out". That makes it worse.</li></ol>
+<div class="danger"><b>Watch for 30 days.</b> A spreading rash (often a bull's-eye), fever, chills, headache, aches, or tiredness can mean Lyme disease, Rocky Mountain spotted fever, or another tick illness. These need antibiotics; get medical help.</div>
+<p>See also: <a href="#/i/decktick">Deer tick</a>, <a href="#/i/lonestar">Lone star tick</a>.</p>`,
+quiz:[{q:'How should you pull out a tick?',a:['Twist it fast','Straight up with steady pressure','Burn it first'],c:1}]},
+
+{id:'childbirth',t:'Emergency childbirth',al:'childbirth birth delivering baby labor pregnancy newborn umbilical cord',ph:[],dg:null,body:`
+<p>Most births go fine on their own. Your job is mostly to keep mother and baby clean, warm, and calm. Get skilled help if there's any way to.</p>
+<h3>Get ready</h3><ul>
+<li>Wash your hands well. Lay down clean towels or sheets. Have a blanket ready for the baby.</li>
+<li>Let the mother choose a comfortable position, often half-sitting or on her side.</li></ul>
+<h3>The birth</h3><ol>
+<li>Don't pull on the baby. Gently support the head as it comes out.</li>
+<li>If the cord is looped around the neck, gently slip it over the head.</li>
+<li>The shoulders and body usually follow with the next push. Hold on firmly: newborns are slippery.</li>
+<li>Dry the baby right away and place it <b>skin-to-skin</b> on the mother's chest. Cover both with a blanket, including the baby's head.</li>
+<li>Most babies cry within a minute. If not, rub the back firmly and clear the nose and mouth with a clean cloth. If the baby still isn't breathing, start infant <a href="#/t/cpr">CPR</a>.</li></ol>
+<h3>After</h3><ul>
+<li>The placenta usually comes out within about 30 minutes. <b>Don't pull the cord</b> to hurry it. Save it for a medical worker to check.</li>
+<li>There's no rush to cut the cord. If help is hours away, tie it tightly in two places a few inches apart and cut between the ties with a blade that's been boiled.</li>
+<li>Breastfeeding and firm massage of the lower belly help the womb contract and slow bleeding.</li></ul>
+<div class="danger"><b>Get urgent help for:</b> heavy bleeding (soaking a pad in an hour), the baby coming bottom- or feet-first, the cord coming out before the baby, a baby who isn't breathing, or a mother who becomes faint, confused, or feverish.</div>`,quiz:[]},
+
+{id:'medicines',t:'Medicines when pharmacies are closed',al:'medicine prescription pharmacy insulin expired drugs refill',ph:[],dg:null,body:`
+<ul><li><b>Keep a written list</b> of everyone's medicines, doses, allergies, and doctors in your go-bag. Phones die.</li>
+<li><b>Refill early</b> when a storm is coming. Many states allow emergency refills during declared disasters; ask the pharmacist.</li>
+<li><b>Insulin</b>: unopened insulin belongs in the fridge. In an outage, keep it as cool as possible (a cooler with cold packs, not touching ice) and <b>never let it freeze</b>. Most opened insulin lasts about a month at room temperature; check your brand's label.</li>
+<li><b>Expired medicine</b>: in a true emergency, many tablets and capsules stored cool and dry still work after their date, but some lose strength faster: insulin, liquid antibiotics, epinephrine, nitroglycerin, and eye drops. Never use medicine that has changed color, smells odd, or is crumbling.</li>
+<li><b>Never share prescriptions</b>, and never double a dose to "make up" for running out.</li>
+<li>Store medicines in a cool, dry, dark place. Bathrooms and cars get too hot and humid.</li></ul>
+<div class="danger">Running out of medicine for the heart, seizures, diabetes, blood pressure, or mental health can be dangerous. Make getting refills a top priority on any <a href="#/t/store">supply run</a>.</div>`,quiz:[]},
+
+/* ---------- DISASTERS ---------- */
+{id:'hurricane',t:'Hurricanes',al:'hurricane tropical storm storm surge evacuate evacuation wind',ph:['hurricane'],dg:null,body:`
+<p>Most hurricane deaths are from <b>water</b>, not wind: storm surge on the coast and flooding inland, often days later and far from the beach.</p>
+<h3>Before</h3><ul>
+<li><b>Know your evacuation zone</b> and route. If officials tell you to leave, leave.</li>
+<li>Get supplies early, using the <a href="#/t/shopping">supply list</a>. Fill your gas tank and get cash.</li>
+<li>Bring in or tie down outdoor furniture and anything that can blow around. Cover windows with plywood if you can.</li>
+<li>Fill bathtubs and containers with water. Turn the fridge and freezer to their coldest settings.</li>
+<li>Charge everything. Photograph your home and belongings for insurance.</li></ul>
+<h3>During</h3><ul>
+<li>Stay inside, away from windows, in an interior room on the lowest floor that won't flood.</li>
+<li>The calm "eye" isn't the end: the other side of the storm hits from the opposite direction.</li></ul>
+<h3>After</h3><ul>
+<li>Stay off the roads until they're cleared. Never drive through water. <a href="#/t/flood">Floods</a></li>
+<li>Stay away from downed power lines. Run generators outside only. <a href="#/t/co">Carbon monoxide</a></li>
+<li>Many injuries happen during cleanup: chainsaws, ladders, nails, heat exhaustion. Take breaks and wear gloves and boots.</li></ul>`,
+quiz:[{q:'What causes most hurricane deaths?',a:['Wind','Water (storm surge and flooding)'],c:1}]},
+
+{id:'tornado',t:'Tornadoes',al:'tornado twister funnel cloud warning watch shelter basement',ph:['tornado'],dg:null,body:`
+<ul><li><b>Watch</b> = tornadoes are possible; get ready. <b>Warning</b> = a tornado is happening or about to; take shelter <b>now</b>.</li>
+<li>Signs: dark greenish sky, large hail, a loud roar like a freight train, a rotating low cloud.</li></ul>
+<h3>Where to shelter</h3><ul>
+<li><b>Best:</b> a basement or storm shelter.</li>
+<li><b>No basement:</b> a small interior room on the lowest floor (closet, bathroom, hallway) with no windows. Put as many walls between you and the outside as you can.</li>
+<li>Crouch low, cover your head and neck with your arms. Pull a mattress or heavy blankets over you. Bike or sports helmets help.</li>
+<li><b>Mobile homes are not safe</b>. Go to a sturdy building or shelter before the storm arrives.</li>
+<li>In a car with no shelter nearby: don't hide under a highway overpass (winds speed up there). Get below the level of the road in a ditch, or stay buckled in the car with your head down and covered.</li></ul>
+<h3>After</h3><ul><li>Watch for broken glass, nails, downed power lines, and gas leaks. Wear sturdy shoes. Don't enter badly damaged buildings.</li></ul>`,
+quiz:[{q:'Tornado warning and no basement. Where do you go?',a:['Small interior room on the lowest floor','Upstairs bedroom with big windows','Under a highway overpass'],c:0}]},
+
+{id:'flood',t:'Floods',al:'flood flooding flash flood water rising turn around dont drown mold',ph:[],dg:null,body:`
+<div class="danger"><b>Turn around, don't drown.</b> Six inches of moving water can knock you off your feet; about a foot can float a car; two feet can sweep away an SUV. You can't tell how deep water is or whether the road under it is gone.</div>
+<h3>When water is rising</h3><ul>
+<li>Move to higher ground right away. Don't wait to be told.</li>
+<li>If trapped in a building, go to the highest floor. Only go on the roof if you must signal for help. Don't climb into a closed attic where you could be trapped.</li>
+<li>Stay out of floodwater. It hides sharp objects, live electrical wires, sewage, chemicals, and sometimes snakes.</li></ul>
+<h3>After a flood</h3><ul>
+<li>Don't go home until officials say it's safe. Have the power and gas checked before turning them on.</li>
+<li><b>Throw away</b> any food, including canned food with dented or swollen cans, and medicine that touched floodwater.</li>
+<li>Assume tap water is unsafe until officials say otherwise. <a href="#/t/water-safe">Treat it.</a></li>
+<li><b>Mold</b> starts growing within 24–48 hours. Remove wet carpet, drywall, and insulation; dry everything with fans and open windows. Wear an N95 mask, gloves, and goggles.</li>
+<li>Clean hard surfaces with soap and water. If you use bleach, use no more than 1 cup per gallon of water, keep windows open, and <b>never mix bleach with ammonia</b> or other cleaners.</li></ul>`,
+quiz:[{q:'How much moving water can float a car?',a:['About a foot','About 5 feet'],c:0}]},
+
+{id:'winter',t:'Winter storms & ice storms',al:'winter storm ice storm snow freeze pipes cold no heat blizzard',ph:[],dg:null,body:`
+<h3>Before</h3><ul>
+<li>Get supplies before the storm, including salt or sand, warm clothes, extra blankets, and food that needs no cooking.</li>
+<li>Insulate pipes. When temperatures drop well below freezing, let faucets <b>drip</b> and open cabinet doors under sinks so warm air reaches the pipes.</li>
+<li>Know where your water shut-off valve is in case a pipe bursts.</li></ul>
+<h3>No heat</h3><ul>
+<li>Close off unused rooms. Gather everyone in one room, ideally one with lots of interior walls and few windows. Hang blankets over doors and windows.</li>
+<li>Wear layers, hats, and dry socks. Sleep together under several blankets.</li>
+<li><b>Never</b> use an oven, grill, camp stove, or generator for heat indoors. <a href="#/t/co">Carbon monoxide</a></li>
+<li>Space heaters need 3 feet of clear space around them and must be plugged directly into the wall, never an extension cord. Turn them off when you sleep.</li></ul>
+<h3>Outside</h3><ul>
+<li>Avoid driving on ice. If stranded in a car: stay with the car, run the engine about 10 minutes an hour for heat, and keep the exhaust pipe clear of snow.</li>
+<li>Shoveling snow is hard on the heart. Take it slow and take breaks.</li></ul>`,
+quiz:[{q:'Stranded in a car in snow, what must you keep clear?',a:['The exhaust pipe','The radio antenna'],c:0}]},
+
+{id:'wildfire',t:'Wildfires & smoke',al:'wildfire forest fire brush fire smoke evacuate air quality n95',ph:['wildfire','n95'],dg:null,body:`
+<h3>Get ready</h3><ul>
+<li>Clear dead leaves, pine needles, and firewood within 5 feet of the house. Clean gutters.</li>
+<li>Keep the car fueled and facing out of the driveway when fire is nearby. Pack the <a href="#/t/gobag">go-bag</a>.</li></ul>
+<h3>Evacuate early</h3><p>Leave as soon as you're told, or sooner if you feel unsafe. Roads clog quickly and fire can move faster than you can run.</p>
+<h3>If you're trapped</h3><ul>
+<li><b>In a car:</b> park away from trees and brush, close windows and vents, turn on headlights, lie on the floor, and cover yourself with a wool or cotton blanket.</li>
+<li><b>In a building:</b> stay inside, away from outside walls. Close doors and windows but leave them unlocked. Fill sinks and tubs with water.</li>
+<li><b>On foot:</b> head for an area with no fuel, such as a road, a plowed field, or a body of water. Lie face-down and cover yourself.</li></ul>
+<h3>Smoke</h3><ul>
+<li>Stay indoors with windows and doors shut. Run a HEPA air purifier if you have power.</li>
+<li>Use an <b>N95</b> mask outside. Cloth and surgical masks don't block smoke particles.</li>
+<li>In the car, set the air to recirculate.</li>
+<li>Smoke is hardest on children, older adults, pregnant women, and people with asthma or heart disease.</li></ul>`,
+quiz:[{q:'Which mask blocks wildfire smoke?',a:['Cloth mask','N95'],c:1}]},
+
+{id:'housefire',t:'House fires & fire extinguishers',al:'house fire smoke alarm extinguisher pass grease fire escape plan stop drop roll',ph:['smokedet','extinguisher'],dg:null,body:`
+<p>A house fire can fill a home with deadly smoke in <b>2 minutes</b>. Getting out fast matters more than anything else.</p>
+<h3>Escape</h3><ul>
+<li>Have working smoke alarms on every level and outside bedrooms. Test them monthly.</li>
+<li>Plan <b>two ways out</b> of every room and an outside meeting spot.</li>
+<li>Crawl low under smoke; the cleanest air is near the floor.</li>
+<li>Feel doors with the <b>back of your hand</b> before opening. If it's hot, use another way out.</li>
+<li>Close doors behind you to slow the fire.</li>
+<li><b>Once you're out, stay out.</b> Never go back in for anything.</li>
+<li>Clothes on fire: <b>Stop, drop, and roll</b>, covering your face.</li></ul>
+<h3>Using an extinguisher: P.A.S.S.</h3><p>Only for small fires, and only with an exit behind you.</p><ol>
+<li><b>Pull</b> the pin.</li><li><b>Aim</b> at the base of the fire, not the flames.</li><li><b>Squeeze</b> the handle.</li><li><b>Sweep</b> side to side.</li></ol>
+<div class="danger"><b>Grease fire:</b> never use water; it makes the fire explode. Slide a lid over the pan and turn off the heat. <b>Electrical fire:</b> no water. Use a dry-chemical (ABC) extinguisher. If a fire is bigger than a trash can, get out.</div>`,
+quiz:[{q:'Grease fire in a pan. What do you do?',a:['Throw water on it','Cover it with a lid and turn off the heat'],c:1},{q:'In P.A.S.S., where do you aim?',a:['At the flames','At the base of the fire'],c:1}]},
+
+{id:'earthquake',t:'Earthquakes',al:'earthquake quake shaking aftershock drop cover hold',ph:[],dg:null,body:`
+<h3>During shaking: Drop, Cover, Hold On</h3><ol>
+<li><b>Drop</b> to your hands and knees.</li>
+<li><b>Cover</b> your head and neck under a sturdy table or desk. If none, get next to an inside wall and cover your head with your arms.</li>
+<li><b>Hold on</b> until the shaking stops.</li></ol>
+<ul><li>Don't run outside during shaking; falling glass and bricks injure people at doorways. Doorways are not safer than other spots.</li>
+<li>In bed: stay there and cover your head with a pillow.</li>
+<li>Outside: move away from buildings, trees, and power lines.</li>
+<li>Driving: pull over away from bridges and overpasses and stay buckled in.</li></ul>
+<h3>After</h3><ul>
+<li>Expect aftershocks. Check for injuries, gas leaks, fires, and damage.</li>
+<li>On the coast, move to high ground right away after strong shaking; a tsunami can follow.</li></ul>`,
+quiz:[{q:'During an earthquake you should…',a:['Run outside','Drop, cover, and hold on'],c:1}]},
+
+{id:'gasleak',t:'Gas leaks',al:'gas leak smell rotten eggs natural gas propane leak',ph:['gasmeter'],dg:null,body:`
+<p>Natural gas and propane have an added smell like <b>rotten eggs</b>. A hissing sound or dead plants near a gas line are other signs.</p>
+<ol><li><b>Get everyone out now.</b> Leave the door open behind you.</li>
+<li><b>Don't</b> touch light switches, appliances, or thermostats, start a car in the garage, light anything, or use a phone inside. A tiny spark can ignite the gas.</li>
+<li>Once far away, call the gas company or 911.</li>
+<li>If it's safe and you know how, turn off the gas at the meter. Turn the valve a quarter turn so it's crosswise to the pipe.</li>
+<li><b>Don't turn the gas back on yourself.</b> The gas company must do it and relight pilot lights safely.</li></ol>`,
+quiz:[{q:'You smell gas in the house. First step?',a:['Turn on lights to look for the leak','Get everyone out without touching switches'],c:1}]},
+
+{id:'radiation',t:'Nuclear or radiation emergency',al:'nuclear radiation fallout bomb power plant accident potassium iodide',ph:[],dg:null,body:`
+<p>The official advice is three steps: <b>Get inside. Stay inside. Stay tuned.</b></p>
+<ol><li><b>Get inside</b> the nearest sturdy building right away, ideally a brick or concrete one. Go to the <b>basement</b> or the middle of the building, away from outer walls and the roof.</li>
+<li><b>Stay inside for at least 24 hours</b> unless officials tell you otherwise. Fallout is most dangerous in the first hours.</li>
+<li><b>Stay tuned</b> to a battery or hand-crank radio for instructions.</li></ol>
+<h3>If you were outside</h3><ul>
+<li>Take off your outer layer of clothes before going in further. Put them in a plastic bag away from people. This removes most contamination.</li>
+<li>Shower with soap and shampoo. Don't use conditioner; it binds radioactive particles to hair. Don't scrub hard enough to break the skin.</li>
+<li>If you can't shower, wipe exposed skin and hair with a damp cloth.</li>
+<li>Pets: wash them too, with gloves on.</li></ul>
+<div class="danger"><b>Potassium iodide (KI)</b> only protects the thyroid from one kind of radiation, and only if taken at the right time. Take it <b>only when health officials tell you to</b>.</div>
+<p>Food and drinks in sealed containers or closed fridges are safe. Wipe containers before opening.</p>`,
+quiz:[{q:'After a nuclear emergency, how long should you stay inside?',a:['At least 24 hours unless told otherwise','10 minutes'],c:0}]},
+
+{id:'pandemic',t:'Disease outbreaks & caring for the sick',al:'pandemic outbreak flu virus sick quarantine isolate infection disease',ph:['n95'],dg:null,body:`
+<h3>Stop the spread</h3><ul>
+<li>Wash hands with soap for 20 seconds, especially before eating and after the bathroom or caring for the sick.</li>
+<li>Wear well-fitted masks (N95 best) around sick people and in crowded places.</li>
+<li>Open windows for fresh air. Germs build up in closed rooms.</li>
+<li>Cover coughs and sneezes. Clean things people touch a lot: doorknobs, faucets, phones.</li></ul>
+<h3>Caring for a sick person at home</h3><ul>
+<li>Give them their own room and, if possible, their own bathroom. One healthy person should be the caregiver.</li>
+<li>Keep them drinking. Use the <a href="#/t/dehydration">rehydration drink</a> for vomiting or diarrhea.</li>
+<li>Track their temperature, breathing, and how much they drink and pee.</li>
+<li>Wash their dishes and laundry in hot, soapy water. Wear gloves.</li></ul>
+<div class="danger"><b>Get help urgently for:</b> trouble breathing, chest pain, confusion, blue or gray lips, can't stay awake, can't keep fluids down, or very little urine.</div>`,quiz:[]},
+
+/* ---------- HOME, POWER & COMMUNICATION ---------- */
+{id:'utilities',t:'Shutting off water, gas & power',al:'shut off utilities water main breaker gas valve meter turn off',ph:['gasmeter'],dg:null,body:`
+<p>Learn where these are <b>now</b>, before an emergency. Label them and show everyone in the house.</p>
+<h3>Water</h3><ul><li>The main shut-off valve is usually where the water line enters the house: basement, crawl space, garage, or near the water heater. Turn clockwise to close.</li>
+<li>Shut it off if a pipe bursts, or if officials say the water is contaminated (so bad water doesn't get into your water heater).</li></ul>
+<h3>Electricity</h3><ul><li>At the breaker panel, flip off the individual breakers first, then the main breaker.</li>
+<li>Shut it off if there's flooding, sparks, or burning smells. Never stand in water to touch the panel.</li></ul>
+<h3>Gas</h3><ul><li>The valve is on the pipe next to the meter. Use an adjustable wrench to turn it a quarter turn so it's crosswise to the pipe.</li>
+<li><b>Only shut off gas if you smell it or suspect damage</b>. Only the gas company should turn it back on.</li>
+<li>Keep a wrench tied near the meter.</li></ul>`,quiz:[]},
+
+{id:'comms',t:'Communication when phones are down',al:'communication radio phone texting ham radio frs gmrs noaa weather radio contact',ph:['frs','noaa'],dg:null,body:`
+<ul><li><b>Text, don't call.</b> Texts often go through when calls won't, and use less battery and network capacity.</li>
+<li><b>Pick an out-of-state contact</b> everyone in the family checks in with. Long-distance lines often work when local ones are jammed.</li>
+<li>Write important phone numbers on paper. Keep a copy in your wallet and go-bag.</li>
+<li><b>NOAA Weather Radio</b> broadcasts warnings 24/7. A battery or hand-crank model with "all hazards" alerts is ideal.</li>
+<li><b>AM/FM radio</b>: local stations carry emergency news. AM travels farther at night.</li>
+<li><b>Walkie-talkies</b>: FRS radios need no license and reach roughly a mile or two in towns. GMRS radios go farther but need an FCC license.</li>
+<li><b>Ham (amateur) radio</b> can reach across the country. It needs a license, but ham operators run emergency networks after disasters. A great skill to learn now.</li>
+<li>Agree on meeting places: one near home, one outside your neighborhood.</li>
+<li>Leave notes on your door saying who's safe and where you went.</li></ul>`,quiz:[]},
+
+{id:'phonebattery',t:'Making phone batteries last',al:'phone battery charge save power bank low power mode',ph:[],dg:null,body:`
+<ul><li>Turn on <b>low power / battery saver</b> mode.</li>
+<li>Turn the screen brightness all the way down. Close apps you aren't using.</li>
+<li>Turn off Wi-Fi, Bluetooth, and location when you aren't using them. Searching for a weak signal drains the battery fast, so use <b>airplane mode</b> in dead zones and turn it off a few times a day to check messages.</li>
+<li>Text instead of calling. Skip video and social media.</li>
+<li>Charge from a car (engine running, outdoors), power bank, solar charger, or hand-crank radio.</li>
+<li>Keep phones warm. Cold drains batteries fast.</li>
+<li>Download maps and important documents for offline use ahead of time.</li></ul>`,quiz:[]},
+
+{id:'cooking',t:'Cooking without power',al:'cooking no power camp stove grill rocket stove solar oven haybox retained heat',ph:['campstove','rocketstove','solarcooker','dutchoven'],dg:null,body:`
+<div class="danger">Grills, camp stoves, charcoal, and generators <b>outdoors only</b>, never in a garage, tent, or porch with a roof. <a href="#/t/co">Carbon monoxide</a></div>
+<ul><li><b>No-cook first</b>: canned food is already cooked and safe to eat cold. Don't heat food in an unopened can; it can burst.</li>
+<li><b>Camp stove or gas grill</b>: the easiest option. Store extra propane outside.</li>
+<li><b>Charcoal grill</b>: works with a Dutch oven for stews and baking.</li>
+<li><b>Rocket stove</b>: an L-shaped chimney that burns small sticks very efficiently. You can build one from cinder blocks or a few cans.</li>
+<li><b>Solar oven</b>: a reflective box or dish that cooks on sunny days with no fuel at all.</li>
+<li><b>Retained-heat cooking</b> ("haybox"): bring rice, beans, or stew to a boil for a few minutes, then put the covered pot in a box packed with blankets, pillows, or straw. It keeps cooking for hours with no fuel. Bring it back to a boil before eating if it has cooled.</li>
+<li>Save fuel: soak dry beans overnight, cut food small, keep lids on, and cook one-pot meals.</li></ul>`,quiz:[]},
+
+{id:'light',t:'Light without power',al:'light lighting flashlight candles headlamp lantern dark',ph:['headlamp'],dg:null,body:`
+<ul><li><b>Headlamps</b> are the best: hands-free and long-lasting. LED flashlights and lanterns next.</li>
+<li>Keep extra batteries of every size you use. Store them out of devices so they don't leak.</li>
+<li>Solar garden lights charge outside by day and work as night lights indoors.</li>
+<li>A flashlight shining into a jug of water lights up a whole room.</li>
+<li><b>Candles</b> cause many house fires after storms. If you use them: sturdy holders, away from curtains, never unattended, never near sleeping people, kids, or pets.</li>
+<li>Oil and kerosene lamps need ventilation and must be filled outside when cool.</li></ul>`,quiz:[]},
+
+{id:'emergencytoilet',t:'Emergency toilet & trash',al:'toilet bucket no water sewage trash garbage waste bathroom kitty litter',ph:[],dg:null,body:`
+<p>If water or sewers stop working, don't keep flushing; sewage can back up into the house.</p>
+<h3>Bucket toilet</h3><ol>
+<li>Line a 5-gallon bucket with <b>two</b> heavy-duty trash bags.</li>
+<li>Use a toilet seat on top, or a pool noodle slit down the side.</li>
+<li>After each use, cover waste with a scoop of <b>kitty litter, sawdust, dry leaves, or dirt</b>. This cuts the smell and flies.</li>
+<li>Keep the lid on. When about half full, tie the bags tightly and store them in a covered can outside, away from water sources, until they can be collected or buried.</li>
+<li>Peeing in a separate container (and emptying it away from water) makes the bucket last much longer and smell less.</li></ol>
+<h3>If water works but sewers don't</h3><p>A toilet can still be flushed by pouring a bucket of water straight into the bowl, but only if the sewer is working. Check with officials.</p>
+<h3>Trash</h3><ul><li>Separate food scraps (compost or bury them). Keep trash sealed so it doesn't attract rats, raccoons, and flies.</li><li><b>Never burn</b> plastic, treated wood, or batteries.</li></ul>
+<p>Always <a href="#/t/sanitation">wash hands</a> after.</p>`,quiz:[]},
+
+{id:'hygiene',t:'Staying clean without running water',al:'hygiene bath shower wash clothes laundry teeth clean feet trench foot',ph:['soap'],dg:null,body:`
+<ul><li><b>Hands first</b>: soap and treated water before food and after the bathroom. This prevents most illness.</li>
+<li><b>Sponge bath</b>: a basin of warm water and a washcloth. Face, armpits, groin, and feet daily.</li>
+<li><b>Teeth</b>: brush with treated or bottled water.</li>
+<li><b>Laundry</b>: a bucket, soap, and a clean plunger make a hand washer. Wring out and dry in the sun. Prioritize socks and underwear.</li>
+<li><b>Feet</b>: keep them dry. Change socks daily. Wet feet for days can cause "trench foot": numb, swollen, painful feet that can get infected.</li>
+<li>Trim nails, keep cuts covered, and watch for rashes in skin folds.</li></ul>`,quiz:[]},
+
+{id:'pests',t:'Mosquitoes, rats & pests',al:'mosquito bugs pests rats mice flies insect repellent standing water',ph:['mosquito','net'],dg:null,body:`
+<ul><li><b>Dump standing water</b> every few days: buckets, tires, tarps, flowerpots. Mosquitoes breed in as little as a bottle cap of water.</li>
+<li>Use repellent with DEET, picaridin, or oil of lemon eucalyptus. Wear long sleeves at dawn and dusk.</li>
+<li>Sleep under a mosquito net if windows must stay open.</li>
+<li>Keep food in sealed metal, glass, or thick plastic containers. Keep trash covered.</li>
+<li>Rats and mice spread disease: don't touch droppings. Wet them with a bleach solution, wait 5 minutes, then wipe up with gloves and paper towels. Don't sweep or vacuum them dry.</li></ul>`,quiz:[]},
+
+{id:'security',t:'Staying safe & keeping a low profile',al:'security safety looting crime protect home neighbors',ph:[],dg:null,body:`
+<ul><li><b>Don't advertise supplies.</b> Keep generators, fuel, and food out of sight when you can. Don't post about them online.</li>
+<li>Lock doors and windows, even when home. Keep outside lights on (solar lights help).</li>
+<li><b>Work with neighbors.</b> Share information, take turns keeping watch, and check on older people. A connected street is safer than a lone house.</li>
+<li>Travel in pairs, during daylight, and tell someone your route.</li>
+<li>Avoid crowds, protests, and areas with unrest.</li>
+<li>If someone threatens you for supplies, things can be replaced. People can't.</li></ul>`,quiz:[]},
+
+{id:'mentalhealth',t:'Stress, fear & mental health',al:'stress anxiety fear mental health panic sleep coping kids emotions',ph:[],dg:null,body:`
+<p>Fear, trouble sleeping, irritability, and crying are <b>normal reactions</b> to an abnormal situation.</p>
+<ul><li><b>Keep a routine</b>: regular times to wake, eat, work, and sleep.</li>
+<li><b>Breathe slowly</b> when panic hits: in for 4 counts, hold for 4, out for 4, hold for 4. Repeat.</li>
+<li>Stay connected. Talk with family and neighbors. Help others; it helps you too.</li>
+<li>Limit how much news you take in. Check for updates a few times a day, not constantly.</li>
+<li>Move your body every day, even just a walk.</li>
+<li>Avoid using alcohol or drugs to cope.</li>
+<li><b>Kids</b>: tell them the truth simply, keep routines, give them small jobs, and let them talk and play.</li></ul>
+<div class="danger">If someone talks about wanting to die or hurting themselves, don't leave them alone, and get help. In the US, call or text <b>988</b>.</div>`,quiz:[]},
+
+{id:'family',t:'Kids, older adults & pets',al:'children kids baby elderly older adults disabled pets dogs cats family plan',ph:[],dg:null,body:`
+<h3>Kids</h3><ul><li>Pack diapers, wipes, formula, comfort items, and something to do.</li>
+<li><b>Never water down formula</b> to make it last; it can make babies very sick. Mix powdered formula with safe water (bottled, or boiled and cooled).</li>
+<li>Put a card with your name and phone number in each child's pocket.</li></ul>
+<h3>Older adults & people with disabilities</h3><ul><li>Extra medicine, glasses, hearing aid batteries, mobility aids.</li>
+<li>Have a backup plan for anyone who depends on powered medical equipment (oxygen, CPAP): battery packs, a generator, or a place to go.</li>
+<li>Older adults are more at risk from cold and heat. Check on them often.</li></ul>
+<h3>Pets</h3><ul><li>Food and water for at least 3 days, leash, carrier, medicines, and vaccination records.</li>
+<li>Many shelters now take pets; check ahead. Never leave pets behind or chained up in a disaster.</li></ul>`,quiz:[]},
+
+/* ---------- WATER & FOOD ---------- */
+{id:'water-wild',t:'Water: finding it in the wild',al:'find water wild outdoors dig dew stream spring transpiration bag snow',ph:[],dg:null,body:`
+<ul><li>Water flows downhill: check valleys, low ground, and the bottom of slopes.</li>
+<li><b>Signs of water</b>: green plants in a dry area, willows, cattails, swarms of insects, birds flying low at dawn and dusk, and animal trails that lead downhill.</li>
+<li><b>Dry creek bed</b>: dig at the <b>outside bend</b> of a curve, where water last pooled. Wait for water to seep into the hole.</li>
+<li><b>Dew</b>: at dawn, drag a cloth through wet grass and wring it out.</li>
+<li><b>Transpiration bag</b>: tie a clear plastic bag over a leafy, non-poisonous branch in the sun. Water collects in the low corner over a few hours.</li>
+<li><b>Rain</b>: spread out tarps, ponchos, or plastic and funnel it into containers.</li>
+<li><b>Snow</b>: melt it before drinking; eating snow lowers your body temperature.</li></ul>
+<div class="danger">Treat all wild water before drinking. See <a href="#/t/water-safe">Water: making it safe</a>. Avoid water with dead animals nearby, oily sheens, or green scum.</div>`,quiz:[]},
+
+{id:'distill',t:'Drinking water from salt or dirty water (distilling)',al:'distill distillation seawater salt water condensation solar still',ph:[],dg:null,body:`
+<p>Distilling turns salt water or chemically polluted water into drinkable water by boiling it and catching the steam.</p>
+<ol><li>Fill a pot about halfway with salt water.</li>
+<li>Tie a cup to the inside of the lid handle so it hangs right side up inside the pot, above the water. Or float a cup inside a big pot.</li>
+<li>Put the lid on <b>upside down</b>. Steam condenses on the lid and drips toward the center, into the cup.</li>
+<li>Simmer gently. Put ice or cold water on top of the lid to speed it up.</li></ol>
+<p>It's slow and uses a lot of fuel, but it works. A <b>solar still</b> (a hole covered with plastic sheeting and a cup in the middle) makes only a small amount a day; don't count on it.</p>
+<div class="danger">Distilling doesn't remove some chemicals, such as fuels and solvents that boil easily. Avoid water that smells of gas or chemicals when you have any other choice.</div>`,quiz:[]},
+
+{id:'game',t:'Cleaning & cooking wild game and fish',al:'clean game field dress gut skin rabbit squirrel deer cook meat temperature',ph:['rabbit'],dg:null,body:`
+<ul><li><b>Wear gloves</b>, especially with rabbits and squirrels; some carry diseases like tularemia.</li>
+<li><b>Don't eat</b> animals that acted strangely, looked sick, or were found dead.</li>
+<li>Gut animals as soon as possible: cut carefully from the rear up the belly without puncturing the guts, remove them, and rinse the cavity with clean water.</li>
+<li>Skin it, then cool the meat quickly. Hang it in the shade or put it in a cooler.</li>
+<li>Check the liver: spots or white patches mean the animal may have been sick. Throw it all out.</li>
+<li><b>Cook thoroughly.</b> Wild meat can carry parasites. Cook to at least 160°F (71°C), or until the juices run clear and there's no pink. Poultry and birds: 165°F (74°C).</li>
+<li>Bury or burn the guts far from camp so they don't attract predators.</li></ul>
+<p>Hunting and trapping laws still apply unless you're in a true life-or-death emergency.</p>`,quiz:[]},
+
+{id:'trapping',t:'Snares & small-game trapping',al:'trap snare trapping rabbit squirrel catch food',ph:[],dg:null,body:`
+<div class="danger">Trapping is heavily regulated and illegal in many places without a license. Learn it as an emergency skill only.</div>
+<ul><li><b>Location matters most</b>: set traps on active animal trails, near burrows, and at narrow points where animals pass (under logs, between bushes). Look for droppings, tracks, and chewed plants.</li>
+<li><b>Simple loop snare</b>: a loop of thin wire about the width of your fist for rabbits, hung across a trail about four fingers off the ground, anchored firmly. The animal pushes through and the loop tightens.</li>
+<li><b>Set many</b>: even experts catch something in only a small share of traps. Ten traps beat one.</li>
+<li>Handle traps as little as possible. Animals smell people.</li>
+<li><b>Check traps at least once a day.</b> It's more humane and keeps the catch fresh.</li>
+<li>Remove all traps when you leave so pets and people don't get caught.</li></ul>`,quiz:[]},
+
+{id:'chickens',t:'Raising chickens',al:'chickens eggs hens coop poultry backyard',ph:['chicken'],dg:null,body:`
+<ul><li>Hens lay without a rooster. A healthy young hen lays most days in spring and summer, fewer in winter and as she ages. Four to six hens give a family plenty of eggs.</li>
+<li><b>Coop</b>: dry, draft-free but ventilated, with about 4 square feet per bird inside, a roost bar, and a nest box for every 3–4 hens.</li>
+<li><b>Predators</b> (raccoons, foxes, hawks, dogs) are the biggest threat. Lock them in at night. Use hardware cloth, not chicken wire, which raccoons tear through.</li>
+<li><b>Food</b>: layer feed, kitchen scraps, bugs, and grass. Give crushed eggshells or oyster shell for strong eggshells. Fresh water every day.</li>
+<li>Chicken manure makes excellent compost after it ages a few months.</li>
+<li>Wash hands after handling chickens and eggs; they can carry salmonella. Cook eggs thoroughly.</li></ul>`,quiz:[]},
+
+/* ---------- SKILLS ---------- */
+{id:'wetfire',t:'Starting a fire in the rain',al:'wet fire rain damp wood fatwood feather stick',ph:['firewood'],dg:null,body:`
+<ul><li><b>Dead standing wood</b> and branches still on trees are much drier than wood on the ground.</li>
+<li><b>Split it</b>: even soaked logs are often dry in the center. Split them and use the inside.</li>
+<li><b>Fatwood</b>: resin-soaked pine from old stumps and branch joints. It smells strongly of turpentine and lights even when wet.</li>
+<li><b>Birch bark</b> burns when damp because of its oils.</li>
+<li><b>Feather sticks</b>: shave thin curls down a dry stick, leaving them attached. They catch easily.</li>
+<li>Build on a platform of sticks so the fire isn't sitting in wet ground. Shelter it with your body or a tarp set high enough not to catch.</li>
+<li>Gather much more tinder and kindling than you think. Wet wood needs a hot bed of coals to get going.</li>
+<li>Carry fire starters that work wet: petroleum-jelly cotton balls, commercial tinder tabs, a ferro rod.</li></ul>`,quiz:[]},
+
+{id:'compass',t:'Using a map & compass',al:'compass map navigation bearing orienteering pace count lost',ph:['compass'],dg:null,body:`
+<ol><li><b>Orient the map</b>: lay the compass on the map and turn the map until its north lines up with the compass needle. Now the map matches the land around you.</li>
+<li><b>Take a bearing</b>: point the compass's direction-of-travel arrow at your destination on the map, then turn the dial until its "N" lines up with the map's north. Read the number.</li>
+<li><b>Follow it</b>: hold the compass flat in front of you, turn your body until the needle sits inside the north outline, and walk where the arrow points.</li>
+<li><b>Pick a landmark</b> along that line (a tree or rock), walk to it, then pick the next. Don't stare at the compass while walking.</li></ol>
+<ul><li><b>Pace count</b>: count every time your left foot lands. Measure how many of these "double steps" you take in 100 meters on flat ground (often around 60–70). Use it to track distance.</li>
+<li>Magnetic north and map north differ by a few degrees depending on where you are; good maps print the difference.</li>
+<li>Keep the compass away from metal, phones, and car engines, which throw it off.</li></ul>`,quiz:[]},
+
+{id:'weather',t:'Reading the weather',al:'weather clouds storm predict thunderstorm lightning wind signs',ph:['storm'],dg:null,body:`
+<ul><li><b>Tall, towering clouds</b> with flat anvil tops (cumulonimbus) mean thunderstorms, possibly hail and strong wind.</li>
+<li>Puffy clouds that build taller through the afternoon often mean storms by late day.</li>
+<li>A <b>sudden wind shift</b> and a quick temperature drop usually mean a storm front is arriving.</li>
+<li>A thickening layer of high, thin clouds, then lower gray clouds, often means rain within a day.</li>
+<li>A ring around the sun or moon (high ice clouds) can mean rain or snow within a day or two.</li>
+<li>"Red sky at night" often means fair weather tomorrow; "red sky in the morning" can mean rain coming.</li>
+<li>Smoke from a fire that hangs low instead of rising can mean low pressure and coming bad weather.</li></ul>`,quiz:[]},
+
+{id:'lightning',t:'Lightning safety',al:'lightning thunderstorm struck by lightning thunder',ph:['lightning'],dg:null,body:`
+<div class="danger"><b>When thunder roars, go indoors.</b> If you can hear thunder, you're close enough to be struck. No place outside is safe.</div>
+<ul><li>Safe places: a fully enclosed building with wiring and plumbing, or a hard-topped car with the windows up. Picnic shelters, tents, and sheds aren't safe.</li>
+<li><b>Wait 30 minutes</b> after the last thunder before going back out.</li>
+<li>Indoors, stay off corded phones and away from plumbing (showers, sinks) and windows.</li></ul>
+<h3>Caught outside with no shelter</h3><ul>
+<li>Get off hilltops and ridges, out of open fields, and away from water and tall lone trees.</li>
+<li>Groups: spread out at least 50 feet apart so one strike doesn't hit everyone.</li>
+<li>Keep moving toward shelter. There's no truly safe position outside.</li></ul>
+<h3>If someone is struck</h3><p>They don't carry an electric charge and are safe to touch. Start <a href="#/t/cpr">CPR</a> if they aren't breathing normally, and check for burns.</p>`,
+quiz:[{q:'How long should you wait after the last thunder?',a:['5 minutes','30 minutes'],c:1},{q:'Is someone struck by lightning safe to touch?',a:['Yes','No'],c:0}]},
+
+{id:'soap',t:'Making soap',al:'make soap lye wood ash fat lard',ph:['soap'],dg:null,body:`
+<p>Soap is made by mixing fat with lye. People have made it from wood ashes and animal fat for centuries.</p>
+<ol><li><b>Lye water</b>: soak clean white ash from hardwood fires in rainwater for a few days, then pour off and strain the liquid. Boil it down to make it stronger. It's ready when it can float a fresh egg with a quarter-sized patch showing.</li>
+<li><b>Fat</b>: render lard or tallow by gently melting fat scraps and straining out the bits.</li>
+<li>Heat the fat and slowly stir in lye water. Simmer and stir for a long time until it thickens like pudding.</li>
+<li>Pour into molds and let it cure for several weeks before using.</li></ol>
+<div class="danger"><b>Lye is caustic</b>: it burns skin and can blind you. Wear gloves, long sleeves, and eye protection, and keep kids and pets away. Use stainless steel, enamel, or wood, never aluminum. If lye splashes in an eye, flush with water for at least 15 minutes and get help.</div>
+<p>Homemade wood-ash soap is usually a soft soap. It's best for laundry and hand washing; test a small spot of skin first.</p>`,quiz:[]},
+
+{id:'sewing',t:'Sewing & repairs',al:'sew sewing mend repair clothes patch needle thread duct tape',ph:['ducttape'],dg:null,body:`
+<ul><li><b>Running stitch</b>: in and out in a straight line. Fast, for seams and simple repairs.</li>
+<li><b>Backstitch</b>: each stitch goes back to meet the last one. Strong, for seams that take stress.</li>
+<li><b>Whipstitch</b>: loops over an edge. Good for closing tears and attaching patches.</li>
+<li><b>Patching</b>: cut a patch bigger than the hole, fold its edges under, and stitch around it.</li>
+<li>Use doubled thread and tie a knot at the end. Dental floss and fishing line make tough emergency thread.</li>
+<li>Keep a kit: needles in several sizes, strong thread, safety pins, buttons, small scissors.</li>
+<li><b>Duct tape</b> fixes almost anything temporarily: torn tents, boots, tarps, splints, blisters.</li></ul>`,quiz:[]},
+
+{id:'barter',t:'Bartering & trading',al:'barter trade money exchange goods skills',ph:[],dg:null,body:`
+<ul><li>When stores and banks are closed, people trade. Small bills and coins are useful early on.</li>
+<li><b>Valuable trade goods</b>: clean water, fuel, batteries, matches and lighters, soap, toilet paper, coffee, salt, sugar, seeds, basic medicines, and alcohol for cleaning.</li>
+<li><b>Skills are worth more than stuff</b>: medical care, repairs, sewing, gardening, mechanics, electrical work, and teaching.</li>
+<li>Trade in a public, safe place, ideally with people you know. Don't show everything you have.</li>
+<li>Agree on the deal clearly before handing anything over.</li>
+<li>Never trade away your last water, medicine, or what keeps your family warm.</li></ul>`,quiz:[]}
+);
+
+TOPICS.forEach(t=>{const C={store:'Start here',shopping:'Start here',outage:'Start here',generator:'Start here',rule3:'Start here',gobag:'Start here',
+ bleeding:'First aid',burns:'First aid',bones:'First aid',cpr:'First aid',shock:'First aid',infection:'First aid',snakebite:'First aid',spiderbite:'First aid',swallowed:'First aid',dehydration:'First aid',heat:'First aid',warm:'First aid',choking:'First aid',allergy:'First aid',seizure:'First aid',stroke:'First aid',heartattack:'First aid',headinjury:'First aid',eyes:'First aid',frostbite:'First aid',drowning:'First aid',ticks:'First aid',childbirth:'First aid',medicines:'First aid',
+ hurricane:'Disasters',tornado:'Disasters',flood:'Disasters',winter:'Disasters',wildfire:'Disasters',housefire:'Disasters',earthquake:'Disasters',gasleak:'Disasters',radiation:'Disasters',pandemic:'Disasters',co:'Disasters',lightning:'Disasters',
+ 'water-safe':'Water & food','water-find':'Water & food','water-long':'Water & food','water-wild':'Water & food',distill:'Water & food',forage:'Water & food',storage:'Water & food',preserve:'Water & food',fishing:'Water & food',garden:'Water & food',seeds:'Water & food',game:'Water & food',trapping:'Water & food',chickens:'Water & food',cooking:'Water & food',
+ shelter:'Home & power',fire:'Home & power',power:'Home & power',sanitation:'Home & power',utilities:'Home & power',comms:'Home & power',phonebattery:'Home & power',light:'Home & power',emergencytoilet:'Home & power',hygiene:'Home & power',pests:'Home & power',security:'Home & power',mentalhealth:'Home & power',family:'Home & power'};
+ t.cat=C[t.id]||'Skills';});
+ORDER.splice(5,0,'choking','allergy','stroke','heartattack','housefire','gasleak','tornado','hurricane','flood','winter','utilities','comms','phonebattery','light','cooking','emergencytoilet','hygiene','medicines','family','mentalhealth');
+ORDER.push('seizure','headinjury','eyes','frostbite','drowning','ticks','lightning','wildfire','earthquake','radiation','pandemic','pests','security','water-wild','distill','game','wetfire','compass','weather','chickens','trapping','soap','sewing','barter','childbirth');
+
+/* ============ MORE PLANTS, MUSHROOMS & ANIMALS ============ */
+// optional 10th field: {where, alike, exposed}
+ITEMS.push(
+['purslane','Purslane','pigweed little hogweed','Plants','safe','purslane',['rosette','#c8a02a'],'Low, sprawling plant with thick, juicy, paddle-shaped leaves and smooth reddish stems. Tiny yellow flowers. Clear (not milky) sap.','Safe raw or cooked. Very nutritious, slightly lemony.',{where:'Sidewalk cracks, gardens, and sunny disturbed ground in summer.',alike:'Spurge, which is poisonous, also grows flat on the ground. Snap a stem: spurge oozes <b>white milky sap</b>; purslane does not. Spurge leaves are thin, not fleshy.'}],
+['spurge','Spotted spurge','euphorbia prostrate spurge','Plants','poison','spurge',['rosette','#7a3a3a'],'Flat mat of thin stems with small paired leaves, often with a dark red spot in the middle. White milky sap when broken.','The sap irritates skin and eyes; eating it causes vomiting.',{where:'Driveways, lawns, and gardens.',alike:'Often mistaken for purslane. The milky sap is the giveaway.',exposed:'Wash skin with soap and water. Flush eyes for 15 minutes.'}],
+['lambsq','Lamb\'s quarters','goosefoot wild spinach chenopodium','Plants','safe','lambsq',['tall','#7a9a7a'],'Upright plant with diamond- or goose-foot-shaped leaves that have a white, powdery coating underneath, especially on young leaves. Water beads up on them.','Excellent cooked green, like spinach. Eat cooked or in small raw amounts; it contains oxalates.',{where:'Gardens, farm fields, and disturbed soil, spring through fall.'}],
+['chicory','Chicory','blue sailors','Plants','safe','chicory',['tall','#6a8ad8'],'Tall, stiff, nearly leafless stems with sky-blue flowers that close by afternoon. Dandelion-like leaves at the base.','Leaves are edible (bitter); the roasted root makes a coffee substitute.',{where:'Roadsides and fields in full sun.'}],
+['burdock','Burdock','gobo','Plants','caution','burdock',['rosette','#4a7a3a'],'Huge, heart-shaped leaves that are woolly underneath; purple thistle-like flowers that become sticky burrs.','The long root of first-year plants (no flower stalk) is edible when peeled and cooked.',{where:'Field edges, roadsides, and old farmyards.',alike:'Young leaves can be confused with foxglove (deadly) or rhubarb. Foxglove leaves are not huge and woolly, and burdock grows burrs. If unsure, don\'t eat it.'}],
+['garlicmustard','Garlic mustard','','Plants','safe','garlicmustard',['tall','#e8e8e8'],'Heart-shaped, toothed leaves that smell like garlic when crushed; small white four-petaled flowers in spring.','Leaves and flowers are edible; strong garlic-mustard flavor. Best cooked.',{where:'Shady woods edges and yards. Very common invasive plant.'}],
+['henbit','Henbit & purple dead nettle','lamium','Plants','safe','henbit',['tall','#a85ac8'],'Low square-stemmed plants with rounded scalloped leaves and small pink-purple tube flowers. No sting.','Safe raw or cooked. Mild flavor.',{where:'Lawns and gardens in early spring.'}],
+['mint','Wild mint','mint field mint','Plants','safe','mint',['tall','#5a9a5a'],'Square stem, paired leaves with toothed edges, and a strong minty smell when crushed.','Safe. Great for tea and settling the stomach.',{where:'Damp ground near streams.',alike:'Plenty of square-stemmed plants look like mint; only trust it if it smells clearly of mint.'}],
+['daylily','Orange daylily','ditch lily hemerocallis','Plants','caution','daylily',['trumpet','#e8801a'],'Clumps of long arching leaves; tall stalks of orange trumpet flowers, each lasting one day.','Flower buds, flowers, and tubers are eaten, but some people get stomach upset; try a small amount first, cooked. Toxic to cats.',{where:'Roadside ditches and old home sites.',alike:'Young shoots look like irises and true lilies, which are poisonous. Only eat when it\'s blooming and clearly a daylily.'}],
+['kudzu','Kudzu','','Plants','safe','kudzu',['three','#4a8a3a'],'Vine that blankets trees and fields. Leaves in groups of three, large and hairy; purple grape-scented flowers in late summer.','Young leaves, shoots, and flowers are edible; the huge root is a starch source.',{where:'All over the Southeast, especially roadsides.',alike:'Leaves in threes can mean poison ivy. Kudzu leaflets are much bigger, fuzzy, and the vine has fuzzy stems.'}],
+['greenbrier','Greenbrier','catbrier smilax','Plants','safe','greenbrier',['tall','#4a8a3a'],'Green, thorny vine with shiny, heart-shaped leaves and curly tendrils.','The tender new shoot tips (they snap easily) are edible raw or cooked, like asparagus. Berries are not eaten.',{where:'Woods edges and thickets.'}],
+['sumac','Staghorn sumac','sumac lemonade','Berries & fruit','safe','sumac',['berry','#b02a2a'],'Shrub with long leaves of many toothed leaflets; upright, cone-shaped clusters of <b>fuzzy red</b> berries.','Soak the red berry clusters in cold water for a tart "lemonade". Strain through cloth.',{where:'Dry, sunny roadsides and field edges.',alike:'Poison sumac has <b>white or gray drooping</b> berries and smooth-edged leaflets, and grows in swamps. Red, upright, fuzzy berries = the safe kind.'}],
+['poisonsumac','Poison sumac','','Berries & fruit','poison','poisonsumac',['berry','#e8e8d8'],'Shrub or small tree with 7–13 smooth-edged leaflets on red stems; loose, drooping clusters of whitish berries.','Causes a worse rash than poison ivy. Never burn it.',{where:'Swamps, bogs, and wet woods.',exposed:'Wash skin with soap and cool water right away, and wash clothes and tools.'}],
+['serviceberry','Serviceberry','juneberry shadbush','Berries & fruit','safe','serviceberry',['berry','#5a2a5a'],'Small tree with white flowers in early spring; small purple berries in June with a little crown on the bottom like a blueberry.','Safe and sweet raw or cooked.',{where:'Woods edges and yards.'}],
+['rosehip','Rose hips','wild rose','Berries & fruit','caution','rosehip',['berry','#d0242a'],'Red or orange fruits left on rose bushes after the flowers.','The flesh is edible and very high in vitamin C. Remove the seeds and hairs inside; they irritate the mouth and gut.',{where:'Wild and garden roses in fall and winter.'}],
+['muscadine','Muscadine grape','scuppernong','Berries & fruit','safe','muscadine',['berry','#3a1a3a'],'Large, thick-skinned purple or bronze grapes, borne in small loose clusters; rounded toothed leaves; vine with tendrils.','Safe. Sweet, with a thick skin.',{where:'Woods and fencerows across the Southeast, late summer.',alike:'See <a href="#/i/moonseed">Moonseed</a>: smooth-edged leaves, no tendrils, one crescent seed.'}],
+['maypop','Maypop (passionflower)','passion fruit passiflora','Berries & fruit','safe','maypop',['berry','#9ab84a'],'Vine with spectacular purple fringed flowers; egg-sized green fruits that turn yellowish and wrinkle when ripe.','Ripe fruit pulp is sweet and edible. Unripe fruit can upset the stomach.',{where:'Sunny fields and roadsides in the Southeast.'}],
+['mayapple','Mayapple','podophyllum','Plants','caution','mayapple',['rosette','#4a8a3a'],'Umbrella-like plants with one or two big deeply-lobed leaves; a single white flower under the leaves, then one lemon-sized fruit.','Everything except the fully ripe, soft, yellow fruit is poisonous. Don\'t eat the seeds. Beginners: skip it.',{where:'Shady woods in spring, often in large patches.'}],
+['hickory','Hickory nuts','shagbark hickory','Nuts & trees','safe','hickory',['nut','#c8a87a'],'Nuts in thick green husks that split into four parts; shagbark hickory has long, loose strips of bark.','Safe and rich in fat and calories. Crack and pick out the meat.',{where:'Hardwood forests, falling in autumn.'}],
+['chestnut','Chestnuts','chinese chestnut american chestnut','Nuts & trees','safe','chestnut',['nut','#6a3a1a'],'Shiny brown nuts with a pointed tip, inside a husk covered in <b>very sharp, dense spines</b>.','Safe, best roasted or boiled.',{where:'Planted trees in yards and old orchards.',alike:'Buckeye and horse chestnut are poisonous: their husks are leathery or have a few short bumps, and the nut has no pointed tip.'}],
+['beech','Beech nuts','american beech','Nuts & trees','safe','beech',['nut','#8a6a3a'],'Small, triangular nuts in spiny husks; tree with smooth gray bark.','Safe in moderation; roasting improves them. Eating large amounts raw can upset the stomach.',{where:'Mature forests, fall.'}],
+['hazelnut','Hazelnuts','american hazelnut filbert','Nuts & trees','safe','hazelnut',['nut','#a87a3a'],'Shrub with round, toothed leaves; nuts in leafy, ragged husks in late summer.','Safe and delicious raw or roasted.',{where:'Woods edges and thickets.'}],
+['sassafras','Sassafras','','Nuts & trees','caution','sassafras',['tall','#4a8a3a'],'Tree with three leaf shapes on the same branch: oval, mitten, and three-lobed. Crushed leaves and roots smell like root beer.','Traditionally used for tea, but the root bark contains safrole, which can damage the liver. Use rarely if at all; the leaves (dried, as filé powder) are safer.',{where:'Woods edges and old fields.'}],
+['castor','Castor bean','ricinus','Plants','deadly','castor',['tall','#8a2a3a'],'Tall, tropical-looking plant with huge star-shaped reddish leaves and spiny seed pods with shiny mottled seeds.','The seeds contain ricin. Chewing even a few can kill.',{where:'Gardens as an ornamental.'}],
+['wisteria','Wisteria','','Plants','poison','wisteria',['trumpet','#9a7ad8'],'Woody climbing vine with hanging clusters of purple flowers; velvety bean-like pods.','Seeds and pods cause vomiting and serious illness, especially in children.',{where:'Yards, fences, and wild in woods.'}],
+['bloodroot','Bloodroot','sanguinaria','Plants','poison','bloodroot',['rosette','#ffffff'],'Single white flower with many petals in early spring and one wrapped, lobed leaf. The root bleeds bright red-orange sap.','Poisonous. The sap also burns skin.',{where:'Rich woods in early spring.'}],
+['monkshood','Monkshood','aconite wolfsbane','Plants','deadly','monkshood',['trumpet','#4a3ab8'],'Tall spikes of hooded, helmet-shaped purple-blue flowers; deeply divided leaves.','One of the most poisonous plants. Even handling it without gloves can cause symptoms.',{where:'Gardens and moist mountain woods.'}],
+['englishivy','English ivy','ivy','Plants','poison','englishivy',['tall','#2a5a2a'],'Evergreen vine with glossy, dark, 3–5 lobed leaves, climbing walls and trees; black berries.','Leaves and berries cause vomiting; the sap can cause rashes.',{where:'Everywhere in yards and woods.'}],
+['hydrangea','Hydrangea','','Plants','poison','hydrangea',['tall','#8aa0d8'],'Shrub with big balls or flat clusters of blue, pink, or white flowers.','Leaves, buds, and flowers can cause illness if eaten.',{where:'Yards and gardens.'}],
+['privet','Privet berries','ligustrum','Berries & fruit','poison','privet',['berry','#22224a'],'Hedge shrub with small oval leaves, fragrant white flowers, and clusters of dark blue-black berries.','Berries cause vomiting and diarrhea.',{where:'Hedges and invaded woods across the Southeast.'}],
+['lantana','Lantana berries','','Berries & fruit','poison','lantana',['berry','#2a4a2a'],'Shrub with rough leaves, clusters of multicolored flowers, and green berries that turn black.','The green berries especially can be deadly to children. Also toxic to pets and livestock.',{where:'Gardens and roadsides in warm areas.'}],
+['dollseyes','Doll\'s eyes','white baneberry','Berries & fruit','deadly','dollseyes',['berry','#ffffff'],'White berries, each with a black dot (like a doll\'s eye), on thick red stalks.','Highly poisonous; can affect the heart. White berries = avoid.',{where:'Rich hardwood forests in late summer.'}],
+['hogweed','Giant hogweed','heracleum','Plants','poison','hogweed',['umbel','#ffffff',true],'Huge (8–14 feet) carrot-family plant with umbrella-shaped white flower heads up to 2 feet across; thick stems with purple blotches and coarse hairs.','The sap plus sunlight causes severe burns and blisters, and can cause blindness if it gets in the eyes.',{where:'Spreading in the Northeast and Midwest; ditches and stream banks.',exposed:'Wash skin with soap and water right away, then keep it covered from sunlight for at least 48 hours. Flush eyes and get help.'}],
+['parsnip','Wild parsnip','','Plants','poison',null,['umbel','#e8d040'],'Carrot-family plant with flat umbrella clusters of <b>yellow</b> flowers and grooved stems.','Sap plus sunlight causes painful burns and long-lasting dark scars. The root of the garden variety is the edible parsnip, but don\'t handle wild plants barehanded.',{where:'Roadsides and fields.',exposed:'Wash with soap and water and keep skin out of the sun for 48 hours.'}],
+['flyagaric','Fly agaric','amanita muscaria red mushroom','Mushrooms','poison','flyagaric',['mush','#d82a1a',true,true],'Red to orange-yellow cap with white warty spots; white gills and stem; ring on the stem and a bulb at the base.','Causes confusion, hallucinations, vomiting, and seizures. A relative of the deadly death cap.',{where:'Under pines, spruce, and birch.'}],
+['parasol','Green-spored parasol','false parasol chlorophyllum','Mushrooms','poison','parasol',['mush','#e8e0c8',true],'Large, white-capped mushroom with scattered brown scales; gills turn <b>greenish</b> with age; ring on the stem. Often grows in rings on lawns.','The most common cause of mushroom poisoning in North America. Severe vomiting and diarrhea.',{where:'Lawns and parks after summer rain.',alike:'Looks like edible parasol and meadow mushrooms. A spore print (cap on paper overnight) is green-gray instead of white.'}],
+['galerina','Deadly galerina','galerina marginata funeral bell','Mushrooms','deadly','galerina',['mush','#b8802a'],'Small brown mushrooms in clusters on rotting wood; brown gills, a thin ring on the stem.','Contains the same liver toxin as the death cap. Deadly.',{where:'Dead wood, often in fall and spring.',alike:'Mistaken for honey mushrooms and other little brown wood mushrooms. Never eat small brown mushrooms.'}],
+['chickenwoods','Chicken of the woods','laetiporus sulphur shelf','Mushrooms','caution','chickenwoods',['mush','#f0a020',false,false,'ridges'],'Bright orange and yellow overlapping shelves on trees or stumps; tiny pores underneath, no gills.','A popular edible when young and tender and cooked well. Some people react; try a small amount. Avoid ones growing on yew, eucalyptus, or conifers.',{where:'Oak and other hardwood trees, summer and fall.'}],
+['puffball','Giant puffball','puffball calvatia','Mushrooms','caution','puffball',['mush','#ffffff'],'White ball from golf-ball to soccer-ball size, sitting on the ground, no stem or gills.','Edible <b>only</b> if pure white and smooth all the way through when sliced top to bottom.',{where:'Fields, lawns, and woods edges in late summer.',alike:'A young deadly Amanita "egg" looks like a small puffball, but when sliced shows the outline of a mushroom cap and stem inside. Earthballs are dark inside. Throw away anything that isn\'t solid white.'}],
+['oyster','Oyster mushroom','pleurotus','Mushrooms','caution','oyster',['mush','#c8c0b0'],'Fan- or oyster-shaped caps in overlapping clusters on dead wood; white gills running down onto a short side stem.','A common edible, but have an expert confirm it. Cook well.',{where:'Dead hardwood trees and logs, especially in cool weather.',alike:'Several inedible or mildly toxic look-alikes, and the poisonous jack-o\'-lantern (bright orange) also grows on wood.'}],
+['fireant','Fire ants','red imported fire ant','Animals','caution','fireant',['spider','#a83a1a','#6a2010'],'Small reddish-brown ants that build loose dirt mounds in sunny spots and swarm out fast when disturbed.','Painful stings that form white pustules. Dangerous for people allergic to stings, and in large numbers.',{where:'Lawns, fields, and roadsides across the South. They form floating rafts in floodwater.',exposed:'Move away and brush them off (they hang on). Wash, use a cold compress, and don\'t pop the pustules. Watch for <a href="#/t/allergy">allergic reaction</a>.'}],
+['yellowjacket','Yellowjackets & wasps','wasp hornet bee sting','Animals','caution','yellowjacket',['spider','#e8c020','#111'],'Yellow-and-black wasps that nest in the ground, walls, or hanging paper nests. They can sting many times.','Painful stings. Dangerous for allergic people and in swarms.',{where:'Ground holes, logs, eaves. Most aggressive in late summer around food and trash.',exposed:'Walk away fast in a straight line; don\'t swat. Cold compress. Scrape out a honeybee stinger. Watch for <a href="#/t/allergy">anaphylaxis</a>.'}],
+['decktick','Deer tick','blacklegged tick lyme','Animals','caution','decktick',['spider','#8a2a1a','#111'],'Tiny (sesame-seed size or smaller); females have a red-orange body with a black shield near the head.','Carries Lyme disease and other illnesses.',{where:'Woods, tall grass, and leaf litter.',exposed:'See <a href="#/t/ticks">Tick bites</a> for removal.'}],
+['lonestar','Lone star tick','','Animals','caution','lonestar',['spider','#8a5a2a','#fff'],'Reddish-brown tick; adult females have one white dot on the back.','Aggressive biter. Can cause illnesses and alpha-gal syndrome (a sudden allergy to red meat).',{where:'Very common across the Southeast.',exposed:'See <a href="#/t/ticks">Tick bites</a>.'}],
+['mosquito','Mosquitoes','asian tiger mosquito','Animals','caution','mosquito',['spider','#222','#fff'],'Small biting flies. The Asian tiger mosquito is black with white stripes and bites during the day.','Can spread West Nile and other viruses.',{where:'Anywhere near standing water.',exposed:'See <a href="#/t/pests">Mosquitoes & pests</a>.'}],
+['scorpion','Striped bark scorpion','scorpion','Animals','poison','scorpion',['spider','#c8a050','#3a2a1a'],'Tan scorpion with two dark stripes down its back and a curled stinging tail.','Painful sting; rarely dangerous for healthy adults, but watch small children and older people closely.',{where:'The southern and southwestern US, under rocks, logs, and in houses.',exposed:'Clean the sting, cold compress. Get help for trouble breathing, swallowing, or unusual muscle movements.'}],
+['saddleback','Stinging caterpillars','saddleback caterpillar puss caterpillar asp','Animals','poison','saddleback',['spider','#6aa83a','#7a3a1a'],'Saddleback: green "saddle blanket" with a brown center and spiny horns. Puss caterpillar: looks like a fluffy tuft of hair.','Hidden venomous spines cause intense, burning pain, especially the puss caterpillar.',{where:'Leaves of trees and shrubs in late summer.',exposed:'Remove spines by pressing tape on the skin and pulling it off. Wash, use ice. Get help for severe reactions.'}],
+['bear','Black bear','bear','Animals','caution','bear',['rabbit'],'Large black (sometimes brown) bear with a straight-faced profile and no shoulder hump.','Usually avoids people, but can be dangerous, especially a mother with cubs or a bear used to human food.',{where:'Mountains and forests, including much of North Carolina.',exposed:'Never run. Stand tall, make noise, back away slowly. If a black bear attacks, <b>fight back</b> hard, aiming at the face. Store food and trash where bears can\'t reach it.'}],
+['coyote','Coyote','','Animals','caution','coyote',['rabbit'],'Medium-size wild dog, gray-brown, with a bushy black-tipped tail.','Rarely attacks people, but will take cats, small dogs, and chickens.',{where:'Everywhere, including suburbs.',exposed:'Make yourself big, yell, throw things. Don\'t run. Keep small pets inside at night.'}],
+['raccoon','Raccoon','rabies','Animals','caution','raccoon',['rabbit'],'Gray furry animal with a black "mask" and ringed tail.','A common rabies carrier. Droppings can carry dangerous roundworm eggs.',{where:'Everywhere: woods, towns, trash cans.',exposed:'Any bite or scratch from a wild animal: wash with soap and water for 15 minutes and get medical help. Rabies is almost always fatal once symptoms start, but shots given soon after a bite prevent it. An animal acting strangely tame, aggressive, or stumbling may be rabid.'}],
+['hog','Feral hogs','wild boar wild pig','Animals','caution','hog',['rabbit'],'Hairy pigs, often black or brown, with tusks; travel in groups.','Can charge and injure people with tusks. Meat can carry diseases (brucellosis, trichinella).',{where:'Woods and farmland across the South.',exposed:'Climb something if charged. When cleaning one, wear gloves and eye protection, and cook the meat to at least 160°F.'}],
+['gator','American alligator','alligator gator','Animals','poison','gator',['snake','#3a4a2a','#222'],'Large dark reptile with a broad, rounded snout, floating low in water.','Can attack people and pets near the water\'s edge, especially at dusk and night.',{where:'Coastal North Carolina south through Florida and the Gulf: swamps, lakes, rivers, and floodwater.',exposed:'Stay at least 60 feet away. Never feed them. Keep pets on leashes near water. If attacked, fight back hard at the eyes and snout.'}],
+['stingray','Stingrays & jellyfish','sting ray jellyfish beach','Animals','caution','stingray',['fish','#8a7a5a'],'Flat rays lying on sandy bottoms; jellyfish floating in the water or washed up.','Painful stings. Usually not life-threatening.',{where:'Shallow coastal water.',exposed:'Shuffle your feet in shallow water to warn stingrays. Stingray sting: soak in hot water (as hot as you can stand, not scalding) for 30–90 minutes and get the wound checked. Jellyfish: rinse with seawater (not fresh water), remove tentacles with tweezers, then hot water.'}],
+['mold','Mold','mildew black mold','Water & chemicals','caution','mold',['bottle','#3a5a3a'],'Fuzzy or slimy spots of black, green, or white; musty smell; grows after flooding or leaks.','Breathing it can cause coughing, wheezing, and infections, especially for people with asthma or weak immune systems.',{where:'Anything wet for more than 24–48 hours.',exposed:'See <a href="#/t/flood">Floods</a> for cleanup. Throw out moldy food (except hard cheese and firm vegetables with the spot cut well away).'}],
+['ratpoison','Rat & mouse poison','rodenticide bait','Water & chemicals','deadly','ratpoison',['bottle','#3a8ad8'],'Colored pellets or blocks (often blue or green), usually in bait boxes.','Many types stop blood clotting; deadly to kids and pets even days later.',{exposed:'Get help right away, even if no symptoms. Bring the package.'}],
+['batteries','Lithium batteries & button batteries','lithium ion battery fire button battery swallowed','Water & chemicals','poison','libattery',['bottle','#444'],'Phone, laptop, power tool, and e-bike batteries; coin-sized button batteries.','Damaged or overheating lithium batteries can catch fire or explode. Swallowed button batteries burn through a child\'s throat in hours.',{exposed:'Button battery swallowed: get emergency help immediately; if the child is over 1 and it happened within 12 hours, giving 2 teaspoons of honey every 10 minutes (up to 6 doses) on the way may reduce injury. Hot, swollen, or smoking battery: move it outside away from anything flammable; use lots of water on a burning lithium battery and keep your distance.'}]
+);
+
+Object.assign(FILES,{bear:"01_Schwarzbär.jpg",kudzu:"Kudzu_on_trees_in_Atlanta,_Georgia.jpg",flyagaric:"Amanita_muscaria_Aberystwyth_2023.jpg",castor:"Ricinus_March_2010-1.jpg",chicory:"Cichorium_intybus_-_amantedarmanin_-_129658822.jpeg",rosehip:"Rose_hips.jpg",fireant:"Fire_ants_01.jpg",beech:"Beech_with_Branches.jpg",garlicmustard:"Alliaria_petiolata_marais-belloy-sur-somme_80_26042007_3.jpg",muscadine:"Vitis_rotundifolia.jpg",hogweed:"Giant_hogweed_in_Dunnyduff_Woods,_Keith.jpg",lambsq:"Melganzenvoet_bloeiwijze_Chenopodium_album.jpg",purslane:"Common_Purslane,_United_States_imported_from_iNaturalist_photo_541953905.jpg",serviceberry:"Amelanchier_arborea_leaves.JPG",oyster:"Pleurotus_ostreatus_JPG7.jpg",bloodroot:"Sanguinaria_canadensis_Arkansas.jpg",hydrangea:"(Natural)_Hydrangea_macrophylla,_Iwafune,_Isumi,_Chiba,_Japan_2.jpg",maypop:"Passiflora_incarnata_fruit.jpg",poisonsumac:"Toxicodendron_vernix.jpg",wisteria:"Chinesischer_Blauregen_Detail_Blütentraube.JPG",chickenwoods:"Laetiporus_sulphureus_big.jpg",puffball:"Giant_Puffball.jpg",mayapple:"Podophyllum_peltatum_Arkansas.jpg",burdock:"ArctiumLappa1.jpg",greenbrier:"Smilax_rotundifolia_8.JPG",sumac:"Сумах_оленерогий_(Сумах_пушистый,_Уксусное_дерево)_-_Rhus_typhina_-_Staghorn_sumac_-_Влакнест_шмак_-_Essigbaum_(23408707041).jpg",henbit:"Lamium_amplexicaule_(52878370216).jpg",mint:"Mentha_arvensis_-_põldmünt_Keila.jpg",dollseyes:"Actaea_pachypoda_(1).jpg",englishivy:"Hedera_helix_Dover.jpg",chestnut:"Castanea_mollissima.jpg",daylily:"Hémérocalle_fauve_(Hemerocallis_fulva)_en_juin.jpg",privet:"Ligustrum_sinense.jpg",spurge:"Chamaesyce.jpg",monkshood:"Aconitum_napellus_230705.jpg",galerina:"Galerina_marginata_Point_Reyes.jpg",parasol:"Chlorophyllum_molybdites_Guadalajara.jpg",sassafras:"Sassafras_Leaves_June_Nbg_(261691941).jpeg",decktick:"Adult_deer_tick.jpg",hickory:"Carya_laciniosa_NRCS-001.jpg",lonestar:"Amblyomma_americanum_P1210455b.jpg",lantana:"LantanaFlowerLeaves.jpg",hazelnut:"Corylus_americana1.jpg",yellowjacket:"Vespula_maculifrons._Queen_Anne's_lace.jpg",coyote:"2009-Coyote-Yosemite.jpg",chicken:"Male_and_female_chicken_sitting_together.jpg",tornado:"F5_tornado_Elie_Manitoba_2007.jpg",compass:"2016_Busola.JPG",ducttape:"Duct-tape.jpg",storm:"Cumulonimbus_incus_over_Warsaw,_Poland.jpg",mold:"Mold_on_a_strawberry.jpg",wildfire:"Burnout_ops_on_Mangum_Fire_McCall_Smokejumpers.jpg",soap:"Handmade_soap_cropped_and_simplified.jpg",lightning:"Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg",choking:"Abdominal_thrusts_against_choking_(cropped).jpg",libattery:"Li_ion_laptop_battery.jpg",campstove:"Portable_stove.jpg",noaa:"Noaa_all_hazards.svg",dutchoven:"Dutch-ovens.jpg",smokedet:"Smoke_detector.JPG",frs:"Motorola_T5320_FRS_Radio.jpg",mosquito:"CDC-Gathany-Aedes-albopictus-1.jpg",frostbite:"Frost_bite.jpg",gator:"American_Alligator.jpg",ratpoison:"Rattenkoederbox_4521.jpg",hog:"Wild_Pig_KSC02pd0873.jpg",gasmeter:"Gas_meter.JPG",solarcooker:"Parabolic_Solar_Cooker.jpg",net:"Inpregnanted_mosquito_nets_in_a_malarial_area_in_Mozambique_Africa.jpg",rocketstove:"Rocket_stove.jpg",saddleback:"Saddleback_Caterpillar_Moth,_Madison_County,_GA,_USA_imported_from_iNaturalist_photo_560684599.jpg",stingray:"Dasyatis_americana_SI.jpg",scorpion:"StripedBarkScorpion.jpg",extinguisher:"Wheeled_fire_extinguisher.jpg",headlamp:"Black_Diamond_Spot_on_Half_Dome_Helmet.JPG",hurricane:"Florence_2018-09-11_1750Z.jpg",n95:"1512-Cropped.jpg"});
+
+/* Extra details for existing entries */
+const EXTRA={
+ hemlock:{where:'Roadsides, ditches, field edges, and stream banks. Very common.',alike:'Wild carrot (hairy stem), parsley, and parsnip. Hemlock\'s stem is smooth with purple blotches and it smells musty.',exposed:'If eaten: get emergency help immediately. Symptoms (trembling, burning mouth, slow heartbeat, paralysis) can start within 30 minutes.'},
+ waterhemlock:{where:'Wet places: marshes, ditches, stream and pond banks.',alike:'Wild carrot, wild parsnip, and other carrot-family plants. Avoid every white umbrella-flowered plant near water.',exposed:'Seizures can start within 15–60 minutes. Get emergency help immediately.'},
+ deathcap:{where:'Under oaks and other trees, summer and fall.',alike:'Puffballs (when young, still in its "egg"), paddy straw mushrooms, and other white-gilled mushrooms.',exposed:'Get emergency help even if the person feels fine. Symptoms are delayed 6–24 hours, then seem to improve before liver failure.'},
+ angel:{where:'Woods, especially near oaks, summer and fall.',alike:'Button mushrooms, puffballs, and meadow mushrooms.'},
+ yew:{where:'Yards and foundation plantings everywhere.',alike:'Pine, hemlock tree, and fir needles. Yew needles are flat, single (not in bundles), and dark green with a paler underside.'},
+ pokeweed:{where:'Field edges, fence lines, and disturbed ground.',alike:'The dark berry clusters look like grapes or elderberries, but hang on bright pink stems.'},
+ ivy:{where:'Woods, yards, fences, tree trunks.',alike:'Virginia creeper (5 leaves) and box elder seedlings. Poison ivy has 3 leaflets; the middle one has a longer stalk.',exposed:'Wash skin with soap and cool water within 10–30 minutes. Wash clothes, tools, and pets that touched it. The rash itself isn\'t contagious.'},
+ copperhead:{where:'Woods, rocky areas, woodpiles, and leaf litter. The most common venomous snake in North Carolina.',alike:'Harmless corn snakes and water snakes have blotches but not the hourglass bands.'},
+ rattlesnake:{where:'Mountains, rocky hillsides, pine forests, and coastal plains.'},
+ cottonmouth:{where:'Swamps, ponds, and slow streams in the Southeast.',alike:'Harmless water snakes look similar and are far more common. Treat any thick dark snake near water with caution.'},
+ coral:{where:'Sandy pine woods in the far south of NC through Florida and the Gulf.',alike:'Scarlet kingsnake has red touching black.'},
+ widow:{where:'Woodpiles, sheds, garages, outhouses, and under rocks.',exposed:'Clean the bite, cold pack, and get help for severe cramps, sweating, or trouble breathing.'},
+ recluse:{where:'Dry, undisturbed spots: closets, boxes, attics. Shake out clothes and shoes.'},
+ moonseed:{where:'Woods edges and stream banks, climbing over shrubs.'},
+ morel:{where:'Woods in spring, often near dead elms, ash, and old apple trees.'},
+ falsemorel:{where:'Conifer and mixed woods in spring.',alike:'True morels: always hollow inside from top to bottom.'},
+ chanterelle:{where:'Hardwood forests in summer, growing from the ground.',alike:'Jack-o\'-lantern (grows in clumps on wood, sharp gills, orange inside).'},
+ jackolantern:{where:'In clusters at the base of hardwood trees and stumps.',alike:'Chanterelles.'},
+ elderberry:{where:'Wet ground along streams, ditches, and fencerows.',alike:'Pokeweed (pink stems, hanging clusters) and water hemlock (umbrella flowers, poisonous) can grow nearby.'},
+ cattail:{where:'Marshes, ditches, and pond edges.'},
+ blackberry:{where:'Field edges, clearings, and roadsides; ripe in summer.'},
+ dandelion:{where:'Lawns and fields almost everywhere.',alike:'Catsear and chicory look similar and are also edible.'},
+ onion:{where:'Lawns and fields in spring.'},
+ camas:{where:'Mostly in the West, but related death camas species grow in the East too.'}
+};
+ITEMS.forEach(i=>{if(!i[9]&&EXTRA[i[0]])i[9]=EXTRA[i[0]];});
+
 const IL={
 rule3:`<svg viewBox="0 0 600 170"><g font-family="sans-serif" text-anchor="middle">
 ${[['AIR','3 minutes','#7aa6c2'],['SHELTER','3 hours*','#a3521f'],['WATER','3 days','#3d7fb3'],['FOOD','3 weeks','#3f6b3a']].map((a,i)=>`
@@ -632,8 +1248,8 @@ const ICON_CHECK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" st
 const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
 const shopText=()=>SHOP.map(g=>g[0]+' '+g[1]+' '+g[2].join(' ')).join(' ');
 const ENTRIES=[
- ...TOPICS.map(t=>({kind:'t',id:t.id,name:t.t,al:t.al,cat:'How-to',photo:t.ph[0]||null,text:strip(t.body)+(t.check?' '+shopText():''),o:t})),
- ...ITEMS.map(i=>({kind:'i',id:i[0],name:i[1],al:i[2],cat:i[3],status:i[4],photo:i[5],draw:i[6],text:strip(i[7]+' '+i[8]),o:i}))
+ ...TOPICS.map(t=>({kind:'t',id:t.id,name:t.t,al:t.al,cat:t.cat||'Skills',photo:t.ph[0]||null,text:strip(t.body)+(t.check?' '+shopText():''),o:t})),
+ ...ITEMS.map(i=>({kind:'i',id:i[0],name:i[1],al:i[2],cat:i[3],status:i[4],photo:i[5],draw:i[6],text:strip(i[7]+' '+i[8]+' '+(i[9]?Object.values(i[9]).join(' '):'')),o:i}))
 ].sort((a,b)=>a.name.localeCompare(b.name));
 let ONLINE={};try{ONLINE=JSON.parse(localStorage.getItem('sg-photos')||'{}');}catch(e){}
 const src=k=>k&&(IMG[k]?IMG[k].d:(ONLINE[k]&&ONLINE[k].u));const cred=k=>IMG[k]||ONLINE[k];
@@ -642,7 +1258,7 @@ function thumb(e){
  if(e.kind==='i')return `<div class="th">${draw(e.draw)}</div>`;
  if(e.o.dg)return `<div class="th">${IL[e.o.dg]}</div>`;
  return `<div class="th mono">${e.name[0]}</div>`;}
-function tagOf(e){return e.kind==='t'?'<span class="tag t-howto">How-to</span>':`<span class="tag t-${e.status}">${SL[e.status]}</span><span class="cat">${e.cat}</span>`;}
+function tagOf(e){return e.kind==='t'?`<span class="tag t-howto">How-to</span><span class="cat">${e.cat}</span>`:`<span class="tag t-${e.status}">${SL[e.status]}</span><span class="cat">${e.cat}</span>`;}
 function photoFig(k){if(!src(k))return '';const p=cred(k);return `<figure><img src="${src(k)}" alt="" loading="lazy" crossorigin="anonymous"><figcaption>Photo: ${p.a||'Wikimedia Commons'} · ${p.l} · via Wikimedia Commons</figcaption></figure>`;}
 const app=document.getElementById('app');
 let filter='All';
@@ -692,7 +1308,7 @@ function appBanner(){const tot=Object.keys(FILES).length,ready=cachedPhotos>=tot
  <div class="mut" style="margin-top:8px;font-size:14px">Updates install automatically whenever you open it with internet.</div></div>`;}
 function home(){
  const n=TOPICS.filter(t=>st.done[t.id]).length,tot=TOPICS.length,nx=nextUp(),nt=nx&&TOPICS.find(t=>t.id===nx);
- const cats=['All','How-to','Berries & fruit','Nuts & trees','Plants','Mushrooms','Animals','Water & chemicals'];
+ const cats=['All','Start here','First aid','Disasters','Water & food','Home & power','Skills','Berries & fruit','Nuts & trees','Plants','Mushrooms','Animals','Water & chemicals'];
  const list=ENTRIES.filter(e=>filter==='All'||e.cat===filter);
  let h=START+photoBanner()+`<div class="card noprint"><div class="prog"><div class="grow"><div class="label">Learning progress</div><div style="margin-top:6px"><b>${n}</b> of ${tot} how-to topics learned</div><div class="bar"><div style="width:${n/tot*100}%"></div></div></div>
  ${nt?`<a class="btn" href="#/t/${nt.id}">Next: ${nt.t}</a>`:'<b>Every topic learned. Now practice the skills for real.</b>'}</div></div>
@@ -709,7 +1325,7 @@ function home(){
 function shopHTML(print){return SHOP.map((g,gi)=>`<div class="shopgrp"><h3><span class="n">${String(gi+1).padStart(2,'0')}</span>${g[0]}</h3>${g[1]?`<p>${g[1]}</p>`:''}${g[2].map((it,ii)=>{const k=gi+'-'+ii;return `<label class="ck"><input type="checkbox" data-k="${k}" ${!print&&st.shop[k]?'checked':''}><span>${it}</span></label>`;}).join('')}</div>`).join('');}
 function topicHTML(t,print){
  const figs=t.ph.map(photoFig).join('');
- return `<article class="card content${print?' pb':''}"><span class="tag t-howto">How-to</span><h2>${t.t}</h2>
+ return `<article class="card content${print?' pb':''}"><span class="tag t-howto">How-to</span><span class="cat">${t.cat||''}</span><h2>${t.t}</h2>
  ${t.dg?`<div class="diagram">${IL[t.dg]}</div>`:''}${t.body}${t.check?shopHTML(print):''}${figs?`<div class="photos">${figs}</div>`:''}</article>`;}
 function topic(id){const t=TOPICS.find(x=>x.id===id);if(!t)return home();
  let h=`<a class="back noprint" href="#/">&larr; Index</a>`+topicHTML(t);
@@ -726,9 +1342,9 @@ function topic(id){const t=TOPICS.find(x=>x.id===id);if(!t)return home();
   if(ok===t.quiz.length)fin();else document.getElementById('out').innerHTML=`<span class="no">${ok} of ${t.quiz.length} correct. Read it again and retry.</span>`;};
  const mk=document.getElementById('mark');if(mk)mk.onclick=fin;
 }
-function itemHTML(i){const [id,n,al,cat,s,pk,dr,look,notes]=i;
+function itemHTML(i){const [id,n,al,cat,s,pk,dr,look,notes,x]=i;const X=x||{};
  return `<article class="card content"><div class="label">${cat}</div><h2>${n}</h2><div class="verdict t-${s}">${SL[s]}<small>${SV[s]}</small></div>
- ${look&&look!=='—'?`<p><b>How to recognize it:</b> ${look}</p>`:''}<p><b>${s==='safe'?'Notes':'Warning'}:</b> ${notes}</p>
+ ${look&&look!=='—'?`<p><b>How to recognize it:</b> ${look}</p>`:''}<p><b>${s==='safe'?'Notes':'Warning'}:</b> ${notes}</p>${X.where?`<p><b>Where you find it:</b> ${X.where}</p>`:''}${X.alike?`<div class="key" style="border-color:var(--caution);background:#f7f0e1"><b>Look-alikes:</b> ${X.alike}</div>`:''}${X.exposed?`<div class="danger"><b>If someone is exposed:</b> ${X.exposed}</div>`:''}
  <div class="photos">${photoFig(pk)}<figure>${draw(dr)}<figcaption>Simplified sketch of key features</figcaption></figure></div></article>`;}
 function item(id){const i=ITEMS.find(x=>x[0]===id);if(!i)return home();
  app.innerHTML=`<a class="back noprint" href="#/">&larr; Index</a>`+itemHTML(i)+`<p class="mut" style="font-size:14px">Photos and sketches help you remember features, but they are not enough to identify something on their own. When in doubt, don't eat it.</p>`;}
@@ -786,7 +1402,7 @@ window.addEventListener('hashchange',route);route();loadOnline();
 document.getElementById('ver').textContent=APP_VERSION;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;refreshBanner();});
 if(WEB&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.register('sw.js').then(r=>{r.update();setInterval(()=>r.update(),60*60*1000);});
+ navigator.serviceWorker.register('sw.js').catch(()=>null).then(r=>{if(!r)return;r.update();setInterval(()=>r.update(),60*60*1000);});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){document.getElementById('upd').textContent='· Updated';sessionStorage.setItem('justUpdated','1');location.reload();}});
  if(sessionStorage.getItem('justUpdated')){sessionStorage.removeItem('justUpdated');const u=document.getElementById('upd');u.innerHTML='&middot; <b style="color:var(--safe)">Just updated</b>';}}
 </script>
