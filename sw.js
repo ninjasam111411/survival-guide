@@ -1,5 +1,5 @@
 // Survival Field Guide service worker: offline cache + automatic updates.
-const VERSION = '2026.12.13.1858';
+const VERSION = '2026.12.13.1956';
 const SHELL = 'shell-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
