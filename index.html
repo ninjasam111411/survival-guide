@@ -152,7 +152,7 @@ footer a{color:var(--mut)}
 <main id="app"></main>
 <footer>Press <b>/</b> to search from anywhere &nbsp;·&nbsp; <a href="#/credits">Photo credits</a> &nbsp;·&nbsp; Version <span id="ver"></span> <span id="upd"></span></footer>
 <script>
-const APP_VERSION='2026.12.14.0813';
+const APP_VERSION='2026.12.14.0829';
 const IMG=/*IMGSTART*/{}/*IMGEND*/;
 const ORIG_SCRIPT=document.currentScript.textContent;
 /* ============ HOW-TO TOPICS ============ */
@@ -2081,7 +2081,7 @@ let LIB=null,libBusy=false,libFilter='All',libQuery='',libShow=150;
 const libSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function wapi(p){for(let a=0;a<6;a++){await libSleep(120);try{const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams(Object.assign({format:'json',origin:'*'},p)));if(r.ok)return await r.json();}catch(e){}await libSleep(3000*(a+1));}return {};}
 async function libLoad(){try{if(!('caches' in window))return;const c=await caches.open('library');const r=await c.match('library.json');if(r){LIB=await r.json();libIndex();}}catch(e){}}
-function libIndex(){LIB.items.forEach(x=>{x.s=(x.t+' '+(x.x||'').slice(0,240)).toLowerCase();x.tl=x.t.toLowerCase();});}
+function libIndex(){LIB.items.forEach(x=>{const m=(x.x||'').slice(0,300).match(/(?:commonly|also|often|usually) (?:known|called) as (?:the |a |an )?([A-Za-z' -]{3,40}?)(?:[,.;(]| or | is )/);x.cn=m&&m[1].toLowerCase()!==x.t.toLowerCase()?m[1].trim():'';x.s=(x.t+' '+x.cn+' '+(x.x||'').slice(0,240)).toLowerCase();x.tl=(x.t+' '+x.cn).toLowerCase();});}
 function libLabel(f){f=f||[];
  if(f.includes('poison')&&f.includes('edible'))return['deadly','Listed as both edible and poisonous: treat as poisonous'];
  if(f.includes('poison'))return['poison','Listed as poisonous'];
@@ -2124,10 +2124,10 @@ async function libPhotos(){const out=document.getElementById('libout');if(!LIB)r
  async function w(){while(i<list.length){const x=list[i++];try{if(!(await c.match(x.img))){const r=await fetch(x.img,{mode:'cors'});if(r.ok)await c.put(x.img,r);}}catch(e){}n++;if(n%20===0||n===list.length)out.textContent=`Saving library photos: ${n} of ${list.length}…`;}}
  await Promise.all([w(),w(),w(),w()]);out.textContent=`Done: library photos saved (${list.length}).`;}
 function libSearch(s,limit){if(!LIB||!s.trim())return[];const w=s.trim().toLowerCase().split(/\s+/);const r=[];
- for(const x of LIB.items){let sc=0,ok=true;for(const q of w){if(x.tl.startsWith(q))sc+=6;else if(x.tl.includes(q))sc+=4;else if(x.s.includes(q))sc+=1;else{ok=false;break;}}if(ok)r.push([sc,x]);}
+ for(const x of LIB.items){let sc=0,ok=true;for(const q of w){if(x.tl.startsWith(q))sc+=6;else if(x.tl.includes(q))sc+=4;else if(x.s.includes(q))sc+=1;else{ok=false;break;}}if(ok){if(w.length>1&&x.tl.includes(s.trim().toLowerCase()))sc+=8;if(x.cn&&x.cn.toLowerCase()===s.trim().toLowerCase())sc+=10;r.push([sc,x]);}}
  return r.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(a=>a[1]);}
 function libThumb(x){return x.img?`<div class="th"><img src="${x.img}" alt="" loading="lazy" crossorigin="anonymous"></div>`:`<div class="th mono">${x.t[0]}</div>`;}
-function libRow(x){const [c,l]=libLabel(x.f);return `<a class="row" href="#/w/${x.id}">${libThumb(x)}<div><div class="nm">${x.t}</div><span class="tag t-${c}">${l}</span><span class="cat">${x.g}</span></div></a>`;}
+function libRow(x){const [c,l]=libLabel(x.f);return `<a class="row" href="#/w/${x.id}">${libThumb(x)}<div><div class="nm">${x.cn?x.cn.charAt(0).toUpperCase()+x.cn.slice(1)+` <span class="mut" style="font-weight:400;font-style:italic">${x.t}</span>`:x.t}</div><span class="tag t-${c}">${l}</span><span class="cat">${x.g}</span></div></a>`;}
 function libraryView(){
  if(!WEB){app.innerHTML=`<div class="card"><div class="label">Library</div><h2>Reference library</h2><p>The library works in the installed app at <b>ninjasam111411.github.io/survival-guide</b>.</p></div>`;return;}
  const n=LIB?LIB.items.length:0;
@@ -2150,7 +2150,7 @@ function libraryView(){
 function libEntry(id){const x=LIB&&LIB.items.find(i=>String(i.id)===String(id));
  if(!x){app.innerHTML=`<a class="back" href="#/library">&larr; Library</a><div class="card">This article isn't downloaded. Open the <a href="#/library">Library</a> to download it.</div>`;return;}
  const [c,l]=libLabel(x.f);const url='https://en.wikipedia.org/wiki/'+encodeURIComponent(x.t.replace(/ /g,'_'));
- app.innerHTML=`<a class="back noprint" href="#/library">&larr; Library</a><article class="card content"><div class="label">Library · ${x.g}</div><h2>${x.t}</h2>
+ app.innerHTML=`<a class="back noprint" href="#/library">&larr; Library</a><article class="card content"><div class="label">Library · ${x.g}</div><h2>${x.cn?x.cn.charAt(0).toUpperCase()+x.cn.slice(1):x.t}</h2>${x.cn?`<p class="mut" style="margin-top:-10px"><i>${x.t}</i></p>`:''}
  <div class="verdict t-${c}">${l}<small>Not checked by this guide</small></div>
  ${x.img?`<div class="photos"><figure><img src="${x.img}" alt="" crossorigin="anonymous"><figcaption>Image via Wikipedia / Wikimedia Commons</figcaption></figure></div>`:''}
  ${x.x.split(/\n+/).map(p=>`<p>${p.replace(/</g,'&lt;')}</p>`).join('')}
@@ -2193,7 +2193,7 @@ function snip(e,s){const i=e.text.toLowerCase().indexOf(s.trim().toLowerCase().s
 function showRes(){hits=search(q.value);sel=0;
  if(!q.value.trim()){res.style.display='none';return;}
  const lh=libSearch(q.value,10);const base=hits.length;hits=hits.concat(lh.map(x=>({kind:'w',id:x.id,lib:x})));
- res.innerHTML=hits.length?hits.map((e,i)=>e.lib?`${i===base?'<div class="label" style="padding:10px 12px 4px">From the library (not checked)</div>':''}<a href="#/w/${e.id}" class="${i===sel?'sel':''}">${libThumb(e.lib)}<div><div><b>${e.lib.t}</b></div><div><span class="tag t-${libLabel(e.lib.f)[0]}">${libLabel(e.lib.f)[1]}</span><span class="cat">${e.lib.g}</span></div></div></a>`:`<a href="#/${e.kind}/${e.id}" class="${i===sel?'sel':''}">${thumb(e)}<div><div><b>${e.name}</b></div><div>${tagOf(e)}</div><div class="snip">${snip(e,q.value)}</div></div></a>`).join('')
+ res.innerHTML=hits.length?hits.map((e,i)=>e.lib?`${i===base?'<div class="label" style="padding:10px 12px 4px">From the library (not checked)</div>':''}<a href="#/w/${e.id}" class="${i===sel?'sel':''}">${libThumb(e.lib)}<div><div><b>${e.lib.cn?e.lib.cn.charAt(0).toUpperCase()+e.lib.cn.slice(1)+' ('+e.lib.t+')':e.lib.t}</b></div><div><span class="tag t-${libLabel(e.lib.f)[0]}">${libLabel(e.lib.f)[1]}</span><span class="cat">${e.lib.g}</span></div></div></a>`:`<a href="#/${e.kind}/${e.id}" class="${i===sel?'sel':''}">${thumb(e)}<div><div><b>${e.name}</b></div><div>${tagOf(e)}</div><div class="snip">${snip(e,q.value)}</div></div></a>`).join('')
   :`<div class="empty"><b>No results for “${q.value.replace(/</g,'&lt;')}”.</b><br>If this is a plant, berry, or mushroom you're thinking of eating, <b style="color:var(--deadly)">treat it as poisonous.</b></div>`;
  res.style.display='block';}
 let qt=0;q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(showRes,120);});q.addEventListener('focus',showRes);
