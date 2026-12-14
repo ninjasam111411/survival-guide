@@ -147,12 +147,12 @@ footer a{color:var(--mut)}
 <header><div class="hrow">
  <a class="brand" href="#/"><b>Survival Field Guide</b><span>Offline reference</span></a>
  <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search: bleeding, generator, hemlock, water…"><div id="res"></div></div>
- <nav class="hnav"><a href="#/" data-n="">Index</a><a href="#/emergency" data-n="emergency">Emergency</a><a href="#/print" data-n="print">Print</a></nav>
+ <nav class="hnav"><a href="#/" data-n="">Index</a><a href="#/library" data-n="library">Library</a><a href="#/emergency" data-n="emergency">Emergency</a><a href="#/print" data-n="print">Print</a></nav>
 </div></header>
 <main id="app"></main>
 <footer>Press <b>/</b> to search from anywhere &nbsp;·&nbsp; <a href="#/credits">Photo credits</a> &nbsp;·&nbsp; Version <span id="ver"></span> <span id="upd"></span></footer>
 <script>
-const APP_VERSION='2026.12.13.1956';
+const APP_VERSION='2026.12.13.2020';
 const IMG=/*IMGSTART*/{}/*IMGEND*/;
 const ORIG_SCRIPT=document.currentScript.textContent;
 /* ============ HOW-TO TOPICS ============ */
@@ -2046,6 +2046,99 @@ function draw(d){
  }
  return `<svg ${W}>${leaf(80,70,0)}</svg>`;
 }
+/* ============ WIKIPEDIA LIBRARY (thousands of entries, downloaded for offline use) ============ */
+const LIB_SOURCES=[
+ ['links','List of poisonous plants','Plants','poison',0],
+ ['cat','Poisonous fungi','Mushrooms','poison',1],['cat','Deadly fungi','Mushrooms','poison',0],
+ ['cat','Edible fungi','Mushrooms','edible',1],['cat','Fungi of North America','Mushrooms','',1],
+ ['cat','Edible plants','Plants','edible',1],['cat','Leaf vegetables','Plants','edible',0],['cat','Edible nuts and seeds','Plants','edible',1],
+ ['cat','Berries','Plants','edible',0],['cat','Edible fruits','Plants','edible',0],['cat','Medicinal plants','Plants','medicinal',1],
+ ['cat','Flora of the Southeastern United States','Plants','',1],['cat','Flora of the Eastern United States','Plants','',0],['cat','Flora of North Carolina','Plants','',0],
+ ['cat','Venomous snakes','Animals','venom',1],['cat','Venomous animals','Animals','venom',1],['cat','Spiders of the United States','Animals','',0],
+ ['cat','Mammals of the United States','Animals','',1],['cat','Reptiles of the United States','Animals','',1],['cat','Amphibians of the United States','Animals','',1],
+ ['cat','Freshwater fish of the United States','Animals','',0],['cat','Game fish','Animals','edible',0],['cat','Insects of the United States','Animals','',0],['cat','Edible insects','Animals','edible',0],
+ ['cat','First aid','Survival & medical','',1],['cat','Survival skills','Survival & medical','',1],['cat','Medical emergencies','Survival & medical','',0],
+ ['cat','Wilderness medicine','Survival & medical','',0],['cat','Knots','Survival & medical','',1],['cat','Food preservation','Survival & medical','',1],
+ ['cat','Natural disasters','Survival & medical','',0],['cat','Foraging','Survival & medical','',0],
+ ['cat','Poisons','Hazards','poison',0],['cat','Toxic effects of metals','Hazards','poison',0],['cat','Household chemicals','Hazards','',0]
+];
+const LIB_GROUPS=['All','Plants','Mushrooms','Animals','Survival & medical','Hazards'];
+let LIB=null,libBusy=false,libFilter='All',libQuery='',libShow=150;
+const libSleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function wapi(p){for(let a=0;a<6;a++){await libSleep(120);try{const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams(Object.assign({format:'json',origin:'*'},p)));if(r.ok)return await r.json();}catch(e){}await libSleep(3000*(a+1));}return {};}
+async function libLoad(){try{if(!('caches' in window))return;const c=await caches.open('library');const r=await c.match('library.json');if(r){LIB=await r.json();libIndex();}}catch(e){}}
+function libIndex(){LIB.items.forEach(x=>{x.s=(x.t+' '+(x.x||'').slice(0,240)).toLowerCase();x.tl=x.t.toLowerCase();});}
+function libLabel(f){f=f||[];
+ if(f.includes('poison')&&f.includes('edible'))return['deadly','Listed as both edible and poisonous: treat as poisonous'];
+ if(f.includes('poison'))return['poison','Listed as poisonous'];
+ if(f.includes('venom'))return['poison','Venomous'];
+ if(f.includes('edible'))return['caution','Listed as edible: not checked'];
+ if(f.includes('medicinal'))return['caution','Medicinal use: not checked'];
+ return['howto','Not rated'];}
+async function libBuild(){if(libBusy)return;libBusy=true;const out=document.getElementById('libout');const say=t=>{if(out)out.textContent=t;};
+ try{const map=new Map();let step=0;
+  const add=(p,g,f)=>{if(p.ns!==0||/^List of|^Lists of|\(disambiguation\)/.test(p.title))return;let e=map.get(p.pageid);if(!e){e={id:p.pageid,t:p.title,g,f:[]};map.set(p.pageid,e);}if(f&&!e.f.includes(f))e.f.push(f);};
+  async function cat(name,g,f,depth,seen){if(seen.has(name))return;seen.add(name);let cont={};
+   do{const r=await wapi(Object.assign({action:'query',list:'categorymembers',cmtitle:'Category:'+name,cmnamespace:'0|14',cmlimit:'500'},cont));
+    const subs=[];(r.query?r.query.categorymembers:[]).forEach(m=>{if(m.ns===14)subs.push(m.title.replace(/^Category:/,''));else add(m,g,f);});
+    if(depth>0)for(const s of subs)await cat(s,g,f,depth-1,seen);
+    cont=r.continue||null;}while(cont);}
+  async function links(page,g,f){let cont={};do{const r=await wapi(Object.assign({action:'query',generator:'links',titles:page,gplnamespace:'0',gpllimit:'500'},cont));
+    Object.values((r.query||{}).pages||{}).forEach(p=>{if(p.pageid)add(p,g,f);});cont=r.continue||null;}while(cont);}
+  for(const [type,name,g,f,depth] of LIB_SOURCES){step++;say(`Finding articles: ${step} of ${LIB_SOURCES.length} lists (${map.size} found)…`);
+   try{if(type==='cat')await cat(name,g,f,depth,new Set());else await links(name,g,f);}catch(e){}}
+  const items=[...map.values()];let done=0;
+  const ids=items.map(x=>x.id),byId=new Map(items.map(x=>[x.id,x]));const chunks=[];for(let i=0;i<ids.length;i+=20)chunks.push(ids.slice(i,i+20));
+  async function worker(){while(chunks.length){const ch=chunks.shift();let cont={};
+   try{do{const r=await wapi(Object.assign({action:'query',pageids:ch.join('|'),prop:'extracts|pageimages',exintro:'1',explaintext:'1',exlimit:'20',piprop:'thumbnail',pithumbsize:'320',pilimit:'20'},cont));
+     Object.values((r.query||{}).pages||{}).forEach(p=>{const x=byId.get(p.pageid);if(!x)return;if(p.extract&&!x.x){let t=p.extract.trim();if(t.length>1400){const cut=t.lastIndexOf('. ',1400);t=t.slice(0,cut>400?cut+1:1400)+' …';}x.x=t;}if(p.thumbnail&&!x.img)x.img=p.thumbnail.source;});
+     cont=r.continue||null;}while(cont);}catch(e){}
+   done+=ch.length;say(`Downloading articles: ${Math.min(done,items.length)} of ${items.length}…`);}}
+  await Promise.all([worker(),worker(),worker()]);
+  const keep=items.filter(x=>x.x).sort((a,b)=>a.t.localeCompare(b.t));
+  LIB={v:new Date().toISOString().slice(0,10),items:keep};
+  const c=await caches.open('library');await c.put('library.json',new Response(JSON.stringify(LIB),{headers:{'content-type':'application/json'}}));
+  libIndex();say(`Done: ${keep.length} articles saved for offline use.`);setTimeout(route,800);
+ }catch(e){say('Something went wrong. Check your internet connection and try again.');}
+ libBusy=false;}
+async function libPhotos(){const out=document.getElementById('libout');if(!LIB)return;const list=LIB.items.filter(x=>x.img);let n=0,i=0;
+ const c=await caches.open('photos');
+ async function w(){while(i<list.length){const x=list[i++];try{if(!(await c.match(x.img))){const r=await fetch(x.img,{mode:'cors'});if(r.ok)await c.put(x.img,r);}}catch(e){}n++;if(n%20===0||n===list.length)out.textContent=`Saving library photos: ${n} of ${list.length}…`;}}
+ await Promise.all([w(),w(),w(),w()]);out.textContent=`Done: library photos saved (${list.length}).`;}
+function libSearch(s,limit){if(!LIB||!s.trim())return[];const w=s.trim().toLowerCase().split(/\s+/);const r=[];
+ for(const x of LIB.items){let sc=0,ok=true;for(const q of w){if(x.tl.startsWith(q))sc+=6;else if(x.tl.includes(q))sc+=4;else if(x.s.includes(q))sc+=1;else{ok=false;break;}}if(ok)r.push([sc,x]);}
+ return r.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(a=>a[1]);}
+function libThumb(x){return x.img?`<div class="th"><img src="${x.img}" alt="" loading="lazy" crossorigin="anonymous"></div>`:`<div class="th mono">${x.t[0]}</div>`;}
+function libRow(x){const [c,l]=libLabel(x.f);return `<a class="row" href="#/w/${x.id}">${libThumb(x)}<div><div class="nm">${x.t}</div><span class="tag t-${c}">${l}</span><span class="cat">${x.g}</span></div></a>`;}
+function libraryView(){
+ if(!WEB){app.innerHTML=`<div class="card"><div class="label">Library</div><h2>Reference library</h2><p>The library works in the installed app at <b>ninjasam111411.github.io/survival-guide</b>.</p></div>`;return;}
+ const n=LIB?LIB.items.length:0;
+ let h=`<div class="card"><div class="label">Library</div><h2>Reference library</h2>
+ <p>Thousands of plants, mushrooms, animals, survival and first-aid articles from Wikipedia, saved on this device for offline use.</p>
+ <div class="danger"><b>These entries are not checked by this guide.</b> Labels like "Listed as edible" come from Wikipedia's categories, not from a safety review. Never eat anything based on a library entry. Use the checked entries in the main index first.</div>
+ <div class="next">${n?`<b>${n.toLocaleString()} articles saved</b> <span class="mut">(updated ${LIB.v})</span>`:'<b>Not downloaded yet.</b>'}
+ <button class="btn accent" id="libget">${n?'Update library':'Download library'}</button>${n?'<button class="btn ghost" id="libpics">Save library photos too</button>':''}<span id="libout" class="mut"></span></div>
+ ${n?'<p class="mut" style="font-size:14px;margin-bottom:0">Downloading takes a few minutes on Wi-Fi. Library photos are optional and use a lot of storage (roughly 100–200 MB).</p>':'<p class="mut" style="font-size:14px;margin-bottom:0">Takes a few minutes on Wi-Fi. Keep this page open until it finishes.</p>'}</div>`;
+ if(n){h+=`<div class="card"><input id="libq" type="search" placeholder="Search the library…" value="${libQuery.replace(/"/g,'&quot;')}" style="width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:6px">
+  <div class="chips">${LIB_GROUPS.map(g=>`<button data-g="${g}" class="${g===libFilter?'on':''}">${g}</button>`).join('')}</div></div><div id="liblist"></div>`;}
+ app.innerHTML=h;
+ document.getElementById('libget').onclick=libBuild;const lp=document.getElementById('libpics');if(lp)lp.onclick=libPhotos;
+ if(n){const draw=()=>{let list=libQuery.trim()?libSearch(libQuery,5000):LIB.items;if(libFilter!=='All')list=list.filter(x=>x.g===libFilter);
+   document.getElementById('liblist').innerHTML=`<p class="mut">${list.length.toLocaleString()} articles</p><div class="grid">${list.slice(0,libShow).map(libRow).join('')}</div>${list.length>libShow?'<div style="text-align:center;margin:16px"><button class="btn ghost" id="libmore">Show more</button></div>':''}`;
+   const m=document.getElementById('libmore');if(m)m.onclick=()=>{libShow+=300;draw();};};
+  const lq=document.getElementById('libq');lq.oninput=()=>{libQuery=lq.value;libShow=150;draw();};
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{libFilter=b.dataset.g;libShow=150;app.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));draw();});draw();}
+}
+function libEntry(id){const x=LIB&&LIB.items.find(i=>String(i.id)===String(id));
+ if(!x){app.innerHTML=`<a class="back" href="#/library">&larr; Library</a><div class="card">This article isn't downloaded. Open the <a href="#/library">Library</a> to download it.</div>`;return;}
+ const [c,l]=libLabel(x.f);const url='https://en.wikipedia.org/wiki/'+encodeURIComponent(x.t.replace(/ /g,'_'));
+ app.innerHTML=`<a class="back noprint" href="#/library">&larr; Library</a><article class="card content"><div class="label">Library · ${x.g}</div><h2>${x.t}</h2>
+ <div class="verdict t-${c}">${l}<small>Not checked by this guide</small></div>
+ ${x.img?`<div class="photos"><figure><img src="${x.img}" alt="" crossorigin="anonymous"><figcaption>Image via Wikipedia / Wikimedia Commons</figcaption></figure></div>`:''}
+ ${x.x.split(/\n+/).map(p=>`<p>${p.replace(/</g,'&lt;')}</p>`).join('')}
+ <div class="danger">Never eat or use anything based on this entry alone. Check the main guide and an expert.</div>
+ <p class="mut" style="font-size:13px">Text from the Wikipedia article "<a href="${url}" target="_blank" rel="noopener">${x.t}</a>", available under the Creative Commons Attribution-ShareAlike 4.0 license.</p></article>`;}
+
 /* ============ APP ============ */
 const KEY='survival-guide-v2';
 let st={done:{},shop:{}};try{const s=localStorage.getItem(KEY);if(s)st=Object.assign(st,JSON.parse(s));}catch(e){}
@@ -2081,7 +2174,8 @@ function search(s){s=s.trim().toLowerCase();if(!s)return[];const words=s.split(/
 function snip(e,s){const i=e.text.toLowerCase().indexOf(s.trim().toLowerCase().split(/\s+/)[0]);return i<0?e.cat:'…'+e.text.slice(Math.max(0,i-30),i+80)+'…';}
 function showRes(){hits=search(q.value);sel=0;
  if(!q.value.trim()){res.style.display='none';return;}
- res.innerHTML=hits.length?hits.map((e,i)=>`<a href="#/${e.kind}/${e.id}" class="${i===sel?'sel':''}">${thumb(e)}<div><div><b>${e.name}</b></div><div>${tagOf(e)}</div><div class="snip">${snip(e,q.value)}</div></div></a>`).join('')
+ const lh=libSearch(q.value,10);const base=hits.length;hits=hits.concat(lh.map(x=>({kind:'w',id:x.id,lib:x})));
+ res.innerHTML=hits.length?hits.map((e,i)=>e.lib?`${i===base?'<div class="label" style="padding:10px 12px 4px">From the library (not checked)</div>':''}<a href="#/w/${e.id}" class="${i===sel?'sel':''}">${libThumb(e.lib)}<div><div><b>${e.lib.t}</b></div><div><span class="tag t-${libLabel(e.lib.f)[0]}">${libLabel(e.lib.f)[1]}</span><span class="cat">${e.lib.g}</span></div></div></a>`:`<a href="#/${e.kind}/${e.id}" class="${i===sel?'sel':''}">${thumb(e)}<div><div><b>${e.name}</b></div><div>${tagOf(e)}</div><div class="snip">${snip(e,q.value)}</div></div></a>`).join('')
   :`<div class="empty"><b>No results for “${q.value.replace(/</g,'&lt;')}”.</b><br>If this is a plant, berry, or mushroom you're thinking of eating, <b style="color:var(--deadly)">treat it as poisonous.</b></div>`;
  res.style.display='block';}
 q.addEventListener('input',showRes);q.addEventListener('focus',showRes);
@@ -2121,6 +2215,7 @@ function home(){
  const list=ENTRIES.filter(e=>filter==='All'||e.cat===filter);
  let h=START+photoBanner()+`<div class="card noprint"><div class="prog"><div class="grow"><div class="label">Learning progress</div><div style="margin-top:6px"><b>${n}</b> of ${tot} how-to topics learned</div><div class="bar"><div style="width:${n/tot*100}%"></div></div></div>
  ${nt?`<a class="btn" href="#/t/${nt.id}">Next: ${nt.t}</a>`:'<b>Every topic learned. Now practice the skills for real.</b>'}</div></div>
+ ${WEB?`<div class="card noprint"><div class="prog"><div class="grow"><div class="label">Reference library</div><div style="margin-top:6px">${LIB?`<b>${LIB.items.length.toLocaleString()}</b> extra articles on plants, mushrooms, animals, survival, and first aid, saved for offline use.`:'Thousands of extra articles on plants, mushrooms, animals, survival, and first aid. Download them once for offline use.'}</div></div><a class="btn ghost" href="#/library">Open library</a></div></div>`:''}
  <div class="toolbar"><h2>Index A–Z</h2><span class="mut">${list.length} entries</span></div>
  <div class="chips noprint">${cats.map(c=>`<button data-c="${c}" class="${c===filter?'on':''}">${c}</button>`).join('')}</div>`;
  let L='',buf='';const flush=()=>{if(buf)h+=`<div class="grid">${buf}</div>`;buf='';};
@@ -2176,8 +2271,9 @@ function printView(){
  app.innerHTML=`<div class="card noprint"><div class="label">Print</div><h2>Print the whole guide</h2><p>A screen is useless without power. Print everything below and keep it in a waterproof bag or a binder with sheet protectors.</p><button class="btn" onclick="window.print()">Print now</button></div>
  ${START}<div class="pb">${EMERG}</div><h2 class="pb">How-to topics A–Z</h2>${tps.map(t=>topicHTML(t,true)).join('')}<h2 class="pb">Is it poisonous? A–Z</h2>${its.map(itemHTML).join('')}${credits()}`;}
 function route(){q.value='';res.style.display='none';const h=location.hash.replace(/^#\/?/,'').split('/');
- document.querySelectorAll('.hnav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(['emergency','print'].includes(h[0])?h[0]:(h[0]?'x':''))));
+ document.querySelectorAll('.hnav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(['emergency','print','library'].includes(h[0])?h[0]:(h[0]?'x':''))));
  if(h[0]==='t')topic(h[1]);else if(h[0]==='i')item(h[1]);
+ else if(h[0]==='library')libraryView();else if(h[0]==='w')libEntry(h[1]);
  else if(h[0]==='emergency')app.innerHTML=EMERG;else if(h[0]==='print')printView();
  else if(h[0]==='credits')app.innerHTML=credits();else home();
  window.scrollTo(0,0);}
@@ -2207,7 +2303,7 @@ async function saveOffline(){const out=document.getElementById('saveout'),btn=do
  const html='<!DOCTYPE html>\n<html lang="en">\n<head>'+document.head.innerHTML+'</head>\n<body>\n'+HEADER_HTML+'\n<main id="app"></main>\n'+FOOT+'\n<script>'+script+'<\/script>\n</body>\n</html>';
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));link.download='Survival-Guide-with-photos.html';document.body.appendChild(link);link.click();
  out.innerHTML=`<span class="ok">Saved.</span> Open <b>Survival-Guide-with-photos.html</b> from your Downloads folder and use that file from now on.${fail?` ${fail} photos couldn't be downloaded; sketches will show for those.`:''}`;}
-window.addEventListener('hashchange',route);route();loadOnline();
+window.addEventListener('hashchange',route);route();loadOnline();libLoad().then(()=>{if(LIB){const y=scrollY;route();scrollTo(0,y);}});
 document.getElementById('ver').textContent=APP_VERSION;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;refreshBanner();});
 if(WEB&&'serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
