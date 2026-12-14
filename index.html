@@ -152,7 +152,7 @@ footer a{color:var(--mut)}
 <main id="app"></main>
 <footer>Press <b>/</b> to search from anywhere &nbsp;·&nbsp; <a href="#/credits">Photo credits</a> &nbsp;·&nbsp; Version <span id="ver"></span> <span id="upd"></span></footer>
 <script>
-const APP_VERSION='2026.12.14.0829';
+const APP_VERSION='2026.12.14.0831';
 const IMG=/*IMGSTART*/{}/*IMGEND*/;
 const ORIG_SCRIPT=document.currentScript.textContent;
 /* ============ HOW-TO TOPICS ============ */
@@ -2060,12 +2060,14 @@ const LIB_SOURCES=[
  ['cat','First aid','Survival & medical','',1],['cat','Survival skills','Survival & medical','',0],['cat','Medical emergencies','Survival & medical','',0],
  ['cat','Wilderness medicine','Survival & medical','',0],['cat','Knots','Survival & medical','',1],['cat','Food preservation','Survival & medical','',1],
  ['cat','Natural disasters','Survival & medical','',0],['cat','Foraging','Survival & medical','',0],
- ['cat','Flora of the United States','Plants','',2],['cat','Grasses of the United States','Plants','',1],['cat','Aquatic plants','Plants','',1],
+ ['cat','Flora of the United States','Plants','',2],['cat','Trees of Northern America','Plants','',1],['cat','Least concern flora of the United States','Plants','',0],
+ ['cat','Flora of the Appalachian Mountains','Plants','',1],['cat','Hardwood forest plants','Plants','',0],['cat','Garden plants of North America','Plants','',1],
+ ['cat','Shrubs','Plants','',1],['cat','Vines','Plants','',1],['cat','Flora of the Great Lakes region','Plants','',1],['cat','Flora of Eastern Canada','Plants','',1],['cat','Grasses of the United States','Plants','',1],['cat','Aquatic plants','Plants','',1],
  ['cat','Carnivorous plants','Plants','',1],['cat','Cacti of the United States','Plants','',0],['cat','Plants used in traditional Native American medicine','Plants','medicinal',1],
  ['cat','Ferns of the Americas','Plants','',1],['cat','Mosses of North America','Plants','',0],['cat','Invasive plant species in the United States','Plants','',1],
  ['cat','Edible seaweeds','Plants','edible',1],['cat','Seaweeds','Plants','',1],
  ['cat','Lichens of North America','Mushrooms & lichens','',1],['cat','Fungi of the United States','Mushrooms & lichens','',1],
- ['cat','Birds of the United States','Animals','',2],['cat','Fish of North America','Animals','',2],['cat','Fish of the Gulf of Mexico','Animals','',0],
+ ['cat','Birds of the United States','Animals','',2],['cat','Birds of North America','Animals','',2],['cat','Fish of North America','Animals','',2],['cat','Fish of the Gulf of Mexico','Animals','',0],
  ['cat','Crustaceans of the United States','Animals','',1],['cat','Molluscs of the United States','Animals','',1],['cat','Bivalves of North America','Animals','',1],
  ['cat','Gastropods of North America','Animals','',0],['cat','Cnidarians of the Atlantic Ocean','Animals','',1],['cat','Sharks','Animals','',1],
  ['cat','Insects of North America','Animals','',1],['cat','Arachnids of North America','Animals','',1],['cat','Spiders of North America','Animals','',1],
@@ -2081,7 +2083,7 @@ let LIB=null,libBusy=false,libFilter='All',libQuery='',libShow=150;
 const libSleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function wapi(p){for(let a=0;a<6;a++){await libSleep(120);try{const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams(Object.assign({format:'json',origin:'*'},p)));if(r.ok)return await r.json();}catch(e){}await libSleep(3000*(a+1));}return {};}
 async function libLoad(){try{if(!('caches' in window))return;const c=await caches.open('library');const r=await c.match('library.json');if(r){LIB=await r.json();libIndex();}}catch(e){}}
-function libIndex(){LIB.items.forEach(x=>{const m=(x.x||'').slice(0,300).match(/(?:commonly|also|often|usually) (?:known|called) as (?:the |a |an )?([A-Za-z' -]{3,40}?)(?:[,.;(]| or | is )/);x.cn=m&&m[1].toLowerCase()!==x.t.toLowerCase()?m[1].trim():'';x.s=(x.t+' '+x.cn+' '+(x.x||'').slice(0,240)).toLowerCase();x.tl=(x.t+' '+x.cn).toLowerCase();});}
+function libIndex(){LIB.items.forEach(x=>{const head=(x.x||'').slice(0,300);const m=head.match(/(?:commonly|also|often|usually) (?:known|called) as (?:the |a |an )?([A-Za-z' -]{3,40}?)(?:[,.;(]| or | is )/)||head.match(/^[A-Z][a-z]+ [a-z]+(?: [a-z]+)?, (?:the |a |an |also )?([a-z][A-Za-z' -]{2,40}?)[,;(]/);x.cn=m&&m[1].toLowerCase()!==x.t.toLowerCase()?m[1].trim():'';x.s=(x.t+' '+x.cn+' '+(x.x||'').slice(0,240)).toLowerCase();x.tl=(x.t+' '+x.cn).toLowerCase();});}
 function libLabel(f){f=f||[];
  if(f.includes('poison')&&f.includes('edible'))return['deadly','Listed as both edible and poisonous: treat as poisonous'];
  if(f.includes('poison'))return['poison','Listed as poisonous'];
@@ -2124,7 +2126,7 @@ async function libPhotos(){const out=document.getElementById('libout');if(!LIB)r
  async function w(){while(i<list.length){const x=list[i++];try{if(!(await c.match(x.img))){const r=await fetch(x.img,{mode:'cors'});if(r.ok)await c.put(x.img,r);}}catch(e){}n++;if(n%20===0||n===list.length)out.textContent=`Saving library photos: ${n} of ${list.length}…`;}}
  await Promise.all([w(),w(),w(),w()]);out.textContent=`Done: library photos saved (${list.length}).`;}
 function libSearch(s,limit){if(!LIB||!s.trim())return[];const w=s.trim().toLowerCase().split(/\s+/);const r=[];
- for(const x of LIB.items){let sc=0,ok=true;for(const q of w){if(x.tl.startsWith(q))sc+=6;else if(x.tl.includes(q))sc+=4;else if(x.s.includes(q))sc+=1;else{ok=false;break;}}if(ok){if(w.length>1&&x.tl.includes(s.trim().toLowerCase()))sc+=8;if(x.cn&&x.cn.toLowerCase()===s.trim().toLowerCase())sc+=10;r.push([sc,x]);}}
+ for(const x of LIB.items){let sc=0,ok=true;for(const q of w){const re=new RegExp('(^|[^a-z])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z])');if(re.test(x.tl))sc+=7;else if(x.tl.includes(q))sc+=4;else if(x.s.includes(q))sc+=1;else{ok=false;break;}}if(ok)sc+=Math.min((x.x||'').length/500,2.5);if(ok){if(w.length>1&&x.tl.includes(s.trim().toLowerCase()))sc+=8;if(x.cn&&x.cn.toLowerCase()===s.trim().toLowerCase())sc+=10;r.push([sc,x]);}}
  return r.sort((a,b)=>b[0]-a[0]).slice(0,limit).map(a=>a[1]);}
 function libThumb(x){return x.img?`<div class="th"><img src="${x.img}" alt="" loading="lazy" crossorigin="anonymous"></div>`:`<div class="th mono">${x.t[0]}</div>`;}
 function libRow(x){const [c,l]=libLabel(x.f);return `<a class="row" href="#/w/${x.id}">${libThumb(x)}<div><div class="nm">${x.cn?x.cn.charAt(0).toUpperCase()+x.cn.slice(1)+` <span class="mut" style="font-weight:400;font-style:italic">${x.t}</span>`:x.t}</div><span class="tag t-${c}">${l}</span><span class="cat">${x.g}</span></div></a>`;}
